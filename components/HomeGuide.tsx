@@ -1,3 +1,4 @@
+import PressLink from './PressLink';
 import { completionStudy } from '@/components/completionStudy';
 import React from 'react';
 import { ArrowRight, ArrowUpRight, CalendarDays, ChevronDown } from 'lucide-react';
@@ -49,6 +50,7 @@ export default function HomeGuide() {
             ))}
           </ol>
         </div>
+        <PressLink />
       </section>
       <section id="reading" aria-labelledby="course-title" className="scroll-mt-16 border-t border-slate-100 bg-slate-50">
         <div className="mx-auto max-w-5xl px-5 py-10 md:py-14">

@@ -1,5 +1,6 @@
 'use client';
 
+import PressLink from './PressLink';
 import { completionStudy } from '@/components/completionStudy';
 import React, { useState } from 'react';
 
@@ -59,6 +60,7 @@ export default function LearningWheel() {
               <button type="button" onClick={()=>select((active+1)%3)} className="min-h-11 font-bold text-blue-800">{active===2?'다음 수업으로':stages[active+1][0]+' 보기'} →</button>
             </div>
           </div>
+          <PressLink />
         </div>
       </section>
       <section className="bg-slate-50 px-5 py-14 text-slate-800" aria-labelledby="tools-title">
