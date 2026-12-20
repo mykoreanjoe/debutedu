@@ -30,7 +30,7 @@ const courses = [
   },
 ];
 
-export default function LevelOverview() {
+export default function LevelOverview({onSelect}: {onSelect: (index: number) => void}) {
   return (
     <section id="levels" aria-labelledby="levels-title" className="scroll-mt-20 bg-white px-4 py-12 text-slate-800">
       <div className="mx-auto max-w-6xl break-keep">
@@ -67,12 +67,15 @@ export default function LevelOverview() {
                 <strong>학습 확인 방법</strong>
                 <p className="mt-1">{c.practice}</p>
               </div>
+              <div className="flex flex-wrap gap-x-4 px-5 pb-3">
+                <button type="button" onClick={()=>onSelect(i)} className="min-h-11 font-bold text-blue-800 hover:underline">{c.title} 수업 보기 ↓</button>
+                {i===2 && <button type="button" onClick={()=>onSelect(3)} className="min-h-11 font-bold text-indigo-700 hover:underline">중등 내신 보기 ↓</button>}
+              </div>
             </article>
           ))}
         </div>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <a className="rounded-lg bg-blue-800 px-5 py-3 font-bold text-white" href="/timetable">수업 시간표 보기</a>
-          <a className="rounded-lg border border-blue-200 px-5 py-3 font-bold text-blue-800" href="/curriculum#details">과정별 상세 안내</a>
         </div>
       </div>
     </section>
