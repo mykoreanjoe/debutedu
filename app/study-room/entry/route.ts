@@ -1,6 +1,6 @@
 import { createHash, timingSafeEqual } from 'node:crypto';
 
-const destination = 'https://debut-learning-hub.dmanger.chatgpt.site';
+const destination = 'https://learn.debutedu.com';
 const formPath = '/study-room#learning-map-title';
 
 function redirectTo(location: string) {
