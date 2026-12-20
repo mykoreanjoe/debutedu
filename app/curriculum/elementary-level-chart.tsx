@@ -65,8 +65,34 @@ const ElementaryLevelChart = () => {
   const colsPerGroup = 2; // 각 "1년 과정" 그룹당 기본 컬럼 수 (DK, D1* 등 2개씩 차지)
   // D6 이후 레벨들이 차지하는 추가 컬럼 수를 고려하여 가이드라인 및 "1년 과정" 레이블 위치 계산 필요
 
+  const mobileLevels = [...yAxisLabels].reverse();
+
   return (
-    <div className="overflow-x-auto py-2">
+    <>
+      <div data-level-layout="cards" className="lg:hidden">
+        <h5 className="text-base font-bold text-amber-800">초등부 레벨 차트</h5>
+        <p className="mt-1 text-sm leading-relaxed text-gray-600">
+          기초부터 심화까지, 레벨과 학습 기간을 확인하세요.
+        </p>
+        <ol role="list" className="mt-4 space-y-3">
+          {mobileLevels.map((level) => (
+            <li key={level.name} className="rounded-xl border border-amber-200 bg-amber-50 p-3">
+              <h6 className="text-sm font-semibold text-amber-900">레벨 {level.name}</h6>
+              <ul role="list" className="mt-2 grid grid-cols-2 gap-2">
+                {chartCourses.filter((course) => course.gridRowStart === level.rowStart).map((course) => (
+                  <li key={course.id} className="min-w-0 rounded-lg border border-amber-100 bg-white px-2 py-2 text-center">
+                    <span className="block break-words text-sm font-semibold leading-snug text-gray-900">{course.id}</span>
+                    <span className="mt-1 block text-xs leading-snug text-gray-600">
+                      {course.length.replace(/m$/, '개월')}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ))}
+        </ol>
+      </div>
+    <div data-level-layout="chart" className="hidden overflow-x-auto py-2 lg:block">
       <div className="min-w-[800px]">
         <div className="bg-[#FFFBEB] p-4 md:p-6 rounded-lg shadow-lg mb-10 font-sans">
           <h3 className="text-xl font-bold text-amber-700 mb-1 flex items-center">
@@ -133,6 +159,7 @@ const ElementaryLevelChart = () => {
         </div>
       </div>
     </div>
+    </>
   );
 };
 
