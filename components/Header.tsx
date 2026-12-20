@@ -1,42 +1,68 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { Menu, X } from 'lucide-react';
+import { ArrowUpRight, ChevronRight, Menu, X } from 'lucide-react';
 
-const primary = [
-  ['데뷰 학습법','/why-debut'], ['커리큘럼','/curriculum'], ['시간표','/timetable'],
-  ['성장 이야기','/debutian'], ['학원 소식','/news'], ['학습관','/study-room'],
+const courses = [
+  ['반별 수업 안내', '/curriculum#levels'],
+  ['학습 관리 방법', '/why-debut#wheel'],
 ];
-const more = [
-  ['데뷰 스토리','/story'], ['칼럼과 수업 사례','/#reading'], ['데뷰후기','/reviews'],
-  ['데뷰데이','/debut-day'], ['파트너스','/partners'], ['같이완성 커뮤니티','/community'],
-];
+const booking = 'https://booking.naver.com/booking/13/bizes/1068331';
+const row = 'flex min-h-12 items-center justify-between gap-1 rounded-lg px-3 text-base font-semibold hover:bg-blue-50 focus-visible:bg-blue-50 lg:text-sm';
 
 export default function Header() {
-  const [open,setOpen] = useState(false);
-  const toggle = React.useRef<HTMLButtonElement>(null);
+  const [open, setOpen] = useState(false);
+  const toggle = useRef<HTMLButtonElement>(null);
+  const nav = useRef<HTMLElement>(null);
+  const close = () => setOpen(false);
+
+  useEffect(() => {
+    if (!open) return;
+    function outside(e: Event) {
+      if (e.target instanceof Node && !nav.current?.contains(e.target)) setOpen(false);
+    }
+    function escape(e: KeyboardEvent) {
+      if (e.key === 'Escape') {
+        setOpen(false);
+        toggle.current?.focus();
+      }
+    }
+    document.addEventListener('pointerdown', outside);
+    document.addEventListener('focusin', outside);
+    document.addEventListener('keydown', escape);
+    const resize = () => setOpen(false);
+    window.addEventListener('resize', resize);
+    return () => {
+      document.removeEventListener('pointerdown', outside);
+      document.removeEventListener('focusin', outside);
+      document.removeEventListener('keydown', escape);
+      window.removeEventListener('resize', resize);
+    };
+  }, [open]);
+
   return (
-    <header className="sticky top-0 z-40 bg-white shadow-md"
-      onBlur={e=>{if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false);}}
-      onKeyDown={e=>{if(e.key==='Escape'){setOpen(false);toggle.current?.focus();}}}>
-      <nav className="container relative mx-auto flex h-16 items-center justify-between px-3 sm:px-6" aria-label="주 메뉴">
-        <Link href="/" onClick={()=>setOpen(false)} className="text-lg font-bold text-blue-800 sm:text-xl">목동데뷰영어</Link>
-        <div className="flex items-center gap-1">
-          {primary.map(([name,href])=>(
-            <Link key={href} href={href} onClick={()=>setOpen(false)}
-              className={'rounded px-3 py-3 text-sm hover:text-blue-700 hover:underline '+(name==='시간표'?'font-bold text-blue-800':'hidden text-gray-600 lg:block')}>{name}</Link>
-          ))}
-          <button type="button" ref={toggle} aria-expanded={open} aria-controls="all-menu" aria-label={open?'메뉴 닫기':'전체 메뉴 열기'}
-            onClick={()=>setOpen(!open)} className="flex min-h-11 min-w-11 items-center justify-center gap-2 px-2 text-sm text-slate-700">
-            <span className="hidden lg:inline">전체 메뉴</span>{open?<X size={21}/>:<Menu size={21}/>}
+    <header className="sticky top-0 z-40 bg-white shadow-md">
+      <nav ref={nav} className="container relative mx-auto flex h-16 items-center justify-between px-3 sm:px-6" aria-label="주 메뉴">
+        <Link href="/" onClick={close} className="flex min-h-11 items-center text-lg font-bold text-blue-800 sm:text-xl">목동데뷰영어</Link>
+        <div className="flex items-center gap-1 lg:gap-3">
+          <Link href="/timetable" onClick={close} className="rounded-lg px-3 py-3 text-sm font-bold text-blue-800 hover:bg-blue-50">시간표</Link>
+          <button type="button" ref={toggle} aria-expanded={open} aria-controls="all-menu" aria-label={open?'메뉴 닫기':'메뉴 열기'}
+            onClick={()=>setOpen(v=>!v)} className="flex min-h-11 min-w-11 items-center justify-center text-slate-700 lg:hidden">
+            {open?<X size={22}/>:<Menu size={22}/>}
           </button>
-        </div>
-        <div id="all-menu" hidden={!open} className="absolute right-0 top-full max-h-[75dvh] w-full overflow-y-auto rounded-b-xl border bg-white p-3 shadow-lg sm:w-96">
-          <div className="grid grid-cols-2">
-            {[...primary,...more].map(([name,href])=>(
-              <Link key={href} href={href} onClick={()=>setOpen(false)} className="rounded-lg px-2 py-3 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-800">{name}</Link>
+          <div id="all-menu" className={(open?'block':'hidden')+' absolute right-0 top-full max-h-[calc(100dvh-4rem)] w-full overflow-y-auto rounded-b-2xl border-t border-slate-100 bg-white p-3 text-slate-800 shadow-lg sm:w-80 lg:static lg:flex lg:w-auto lg:items-center lg:gap-2 lg:overflow-visible lg:border-0 lg:p-0 lg:shadow-none'}>
+            {courses.map(([name,href])=>(
+              <Link key={href} href={href} onClick={close} className={row}>
+                {name}<ChevronRight size={17} className="text-slate-400 lg:hidden" aria-hidden="true"/>
+              </Link>
             ))}
+            <a href={booking} target="_blank" rel="noopener noreferrer" onClick={close} className={row+' text-blue-800 lg:bg-blue-50'}>
+              레벨테스트 예약 <ArrowUpRight size={16} aria-hidden="true"/>
+            </a>
+            <Link href="/study-room" onClick={close} className="mt-2 flex min-h-11 items-center justify-between border-t border-slate-200 px-3 text-sm text-slate-600 hover:text-blue-800 lg:mt-0 lg:border-t-0 lg:border-l lg:pl-5">
+              재원생 학습관<ChevronRight size={15} className="lg:hidden" aria-hidden="true"/>
+            </Link>
           </div>
         </div>
       </nav>
