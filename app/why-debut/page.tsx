@@ -1,4 +1,5 @@
 import LearningWheel from '@/components/LearningWheel';
+import { completionStudy } from '@/components/completionStudy';
 import React from 'react';
 import Link from 'next/link';
 import { ExternalLink, UserCheck, BookHeart, FolderArchive, Brain, Users2, FileText, CheckSquare, Sparkles, Edit3, Briefcase } from 'lucide-react';
@@ -38,7 +39,7 @@ const debutEducationalServices: DebutService[] = [
   },
   {
     title: "완성학습",
-    description: "수업 전, 후로 30분 또는 1시간을 학습 루틴화 하여, 학생의 부족한 부분을 완성하고 관리합니다.",
+    description: completionStudy,
     icon: CheckSquare,
   },
   {

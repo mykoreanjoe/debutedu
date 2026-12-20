@@ -1,9 +1,10 @@
+import { completionStudy } from '@/components/completionStudy';
 import React from 'react';
 import { ArrowRight, ArrowUpRight, CalendarDays, ChevronDown } from 'lucide-react';
 
 const steps = [
   ['수업', '배운 내용을 자기 말로 정리하고, 막힌 부분을 스터디북에 표시해요.'],
-  ['완성학습', '선생님 앞에서 풀이를 설명해요. 헷갈린 내용은 질문 하나씩 스터디카드에 담아요.'],
+  ['완성학습', completionStudy],
   ['스공셀테', '답을 가리고 스스로 테스트해요. 다시 막힌 질문은 다음 수업에서 함께 풀어요.'],
 ];
 

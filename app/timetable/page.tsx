@@ -1,3 +1,4 @@
+import { completionStudy } from '@/components/completionStudy';
 import React from 'react';
 import { CalendarDays, Sun, Award, Info, CheckSquare } from 'lucide-react';
 import { pageInfo } from '../siteInfo';
@@ -43,16 +44,6 @@ const middleSchoolClinic = [
   { days: "수요일", time: "오후 5:00 ~ 10:00", level: "수요 클리닉" },
 ];
 
-// 완성학습 데이터
-const completionStudy = [
-    { type: "수업 전", time: "오전 9:00 ~ 10:00", note: "1시간 완성학습" },
-    { type: "수업 전", time: "오전 9:30 ~ 10:00", note: "30분 완성학습" },
-    { type: "수업 후", time: "오후 4:05 ~ 5:05", note: "1시간 완성학습 (초등)" },
-    { type: "수업 후", time: "오후 4:05 ~ 4:35", note: "30분 완성학습 (초등)" },
-    { type: "수업 후", time: "오후 8:00 ~ 9:00", note: "1시간 완성학습 (중등)" },
-    { type: "수업 후", time: "오후 8:00 ~ 8:30", note: "30분 완성학습 (중등)" },
-];
-
 const InfoListItem = ({ children }: { children: React.ReactNode }) => (
     <li className="flex items-start text-sm text-gray-600">
         <CheckSquare className="w-4 h-4 mr-2.5 mt-0.5 flex-shrink-0 text-sky-600" />
@@ -68,7 +59,7 @@ export default function TimetablePage() {
             <SectionTitle as="h1"
                 icon={CalendarDays}
                 title="시간표 안내"
-                subtitle="데뷰 영어의 초등부, 중등부 클래스 시간표를 확인하세요."
+                subtitle="시간표의 종료 시각은 정규 수업 기준입니다. 하원 시각은 수업 종료 후 30분~1시간 뒤입니다."
                 iconColor="text-blue-600"
             />
         </AnimatedSection>
@@ -139,7 +130,7 @@ export default function TimetablePage() {
                         <ul className="space-y-2.5">
                             <InfoListItem>교재: 자체/외부 교재 구성</InfoListItem>
                             <InfoListItem>데뷰 데이: 월 1회 토요일 이벤트 행사 진행</InfoListItem>
-                            <InfoListItem>완성 학습: 학생별 과제 수행 필요시, 수업 전후로 고정된 스케줄에 따라 루틴으로 진행됩니다.</InfoListItem>
+                            <InfoListItem>모든 학생은 수업 후 30분~1시간 동안 완성학습에 참여하고 과제 검사를 받은 뒤 하원합니다.</InfoListItem>
                             <InfoListItem>수업 시간: 월수금반 95분 수업 (주 3회), 화목반 145분 수업 (주 2회)</InfoListItem>
                         </ul>
                     </div>
@@ -215,7 +206,7 @@ export default function TimetablePage() {
                             <Info className="w-4 h-4 mr-2 text-indigo-600" />참고 사항
                         </h4>
                         <ul className="space-y-2.5">
-                            <InfoListItem>완성 학습: 스터디 매니저와 상담 후 수업 전후를 선택하여 30분 진행합니다.</InfoListItem>
+                            <InfoListItem>모든 학생은 수업 후 30분~1시간 동안 완성학습에 참여하고 과제 검사를 받은 뒤 하원합니다.</InfoListItem>
                             <InfoListItem>수요 클리닉: 실력 보충이 필요한 학생은 수요일에 의무적으로 참석해야 합니다. (시간은 학생별 상이)</InfoListItem>
                             <InfoListItem>수업 시간: 정규반 180분 수업 (주 2회)</InfoListItem>
                         </ul>
@@ -231,49 +222,8 @@ export default function TimetablePage() {
                     <CheckSquare className="w-8 h-8 mr-3 text-emerald-500" />완성학습 안내
                 </h2>
                 <div className="bg-white p-6 md:p-8 rounded-xl shadow-md border border-gray-100">
-                    <div className="mb-6">
-                        <p className="text-gray-700 leading-relaxed mb-4">
-                            완성학습은 스터디 매니저 또는 담임 선생님과 함께 그날의 수업과제, 어휘 학습, 온라인 학습 등을 완성하는 개별 맞춤형 관리 시간입니다.
-                        </p>
-                        <p className="text-gray-700 leading-relaxed">
-                            모든 클래스 전후 30분 또는 1시간 진행, 학부모 요청에 따라 시간은 매월 초 학부모 상담을 통해 결정됩니다.
-                        </p>
-                    </div>
-
-                    <div className="bg-emerald-50/30 rounded-lg p-4">
-                        <Table>
-                            <TableCaption className="caption-top text-base font-medium text-emerald-700 mb-3">완성학습 시간</TableCaption>
-                            <TableHeader>
-                                <TableRow className="bg-emerald-100/50">
-                                    <TableHead className="w-[120px] text-emerald-900 py-3">구분</TableHead>
-                                    <TableHead className="w-[140px] text-emerald-900 py-3">시간</TableHead>
-                                    <TableHead className="min-w-[120px] text-emerald-900 py-3">비고</TableHead>
-                                </TableRow>
-                            </TableHeader>
-                            <TableBody>
-                                <TableRow className="hover:bg-emerald-50">
-                                    <TableCell className="font-medium text-emerald-800 py-3 whitespace-nowrap">수업 전</TableCell>
-                                    <TableCell className="text-emerald-700 py-3 whitespace-nowrap">30분 또는 1시간</TableCell>
-                                    <TableCell className="text-emerald-700 py-3">그날의 수업과제, 어휘 학습, 온라인 학습 등 학생별 맞춤형 관리</TableCell>
-                                </TableRow>
-                                <TableRow className="hover:bg-emerald-50">
-                                    <TableCell className="font-medium text-emerald-800 py-3 whitespace-nowrap">수업 후</TableCell>
-                                    <TableCell className="text-emerald-700 py-3 whitespace-nowrap">30분 또는 1시간</TableCell>
-                                    <TableCell className="text-emerald-700 py-3">그날의 수업과제, 어휘 학습, 온라인 학습 등 학생별 맞춤형 완성</TableCell>
-                                </TableRow>
-                            </TableBody>
-                        </Table>
-                    </div>
-
-                    <div className="mt-6">
-                        <h4 className="font-semibold text-gray-700 mb-4 flex items-center">
-                            <Info className="w-4 h-4 mr-2 text-emerald-600" />운영 안내
-                        </h4>
-                        <ul className="space-y-2.5">
-                            <InfoListItem>학생별 학습 상황과 니즈에 따라 맞춤형으로 진행됩니다.</InfoListItem>
-                            <InfoListItem>정규 수업과 연계하여 체계적인 학습 관리가 이루어집니다.</InfoListItem>
-                        </ul>
-                    </div>
+                    <p className="font-semibold text-emerald-800 mb-3">수업 종료 → 완성학습 30분~1시간 → 과제 검사 → 하원</p>
+                    <p className="text-gray-700 leading-relaxed">{completionStudy}</p>
                 </div>
             </section>
         </AnimatedSection>

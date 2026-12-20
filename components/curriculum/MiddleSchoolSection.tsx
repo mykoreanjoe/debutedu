@@ -1,5 +1,6 @@
 'use client';
 
+import { completionStudy } from '@/components/completionStudy';
 import React from 'react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -81,8 +82,8 @@ const MiddleSchoolRegularDetails = () => (
             <InfoCard icon={BookCopy} title="중등 정규 과정 소개" className="border-purple-200 md:col-span-1">
                 <p>{middleSchoolRegularData.introduction}</p>
             </InfoCard>
-            <InfoCard icon={CalendarCheck} title="수업 시간" className="border-purple-200 md:col-span-1">
-                <p>요일과 레벨별 수업 시간을 확인하세요.</p>
+            <InfoCard icon={CalendarCheck} title="수업 후 완성학습" className="border-purple-200 md:col-span-1">
+                <p>{completionStudy}</p>
                 <Link href="/timetable" className="inline-block py-3 font-bold text-purple-700 underline">중등 시간표 보기 →</Link>
             </InfoCard>
         </div>

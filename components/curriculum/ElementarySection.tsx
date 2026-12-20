@@ -1,5 +1,6 @@
 'use client';
 
+import { completionStudy } from '@/components/completionStudy';
 import React from 'react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -41,7 +42,7 @@ const regularCourseData = {
     { label: "컨텐츠", description: "교재 + 서플리먼트" },
     { label: "온라인", description: "AI 학습 플랫폼 사용" },
     { label: "스터디매니저", description: "학생 개별 미션 케어" },
-    { label: "완성학습", description: "스터디 매니저와 함께 30분~1시간 진행" },
+    { label: "완성학습", description: completionStudy },
   ],
   integratedLearning: {
     description: '데뷰 영어의 초등 프로그램은 파닉스부터 시작해 중3 수능 대비까지 연결됩니다. 영역별 특성과 학습 방식, 흥미도·성취도가 다르기 때문에 통합형 수업이 중요합니다.',
@@ -68,7 +69,7 @@ const intensiveCourseData = {
   additionalInfo: [
     { label: '교재', value: '자체/외부 교재 구성' },
     { label: '데뷰 데이', value: '월 1회 토요일 (이벤트 행사로 진행)' },
-    { label: '완성학습', value: '과제 수행 필요 시, 학원 스케줄 앞/뒤에 고정하여 루틴으로 진행' },
+    { label: '완성학습', value: completionStudy },
   ],
   comparison: [
     { category: "학습 목표", elementary: "흥미와 기본 의사소통", middle: "문법 정확성, 논리적 독해" },

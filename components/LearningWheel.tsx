@@ -1,10 +1,11 @@
 'use client';
 
+import { completionStudy } from '@/components/completionStudy';
 import React, { useState } from 'react';
 
 const stages = [
   ['수업', '왜 그런지 알겠어요.', '선생님과 문장을 의미 단위로 끊어 읽고, 어디서 뜻이 막히는지 찾습니다.', 'She has lived here / for three years.', '3년 전부터 지금까지 이어지는 일이라는 걸 이해해요.'],
-  ['완성학습', '제 말로 설명할 수 있어요.', '스터디 매니저 앞에서 문장을 말하고, 헷갈린 표현은 스터디카드에 옮깁니다.', 'for three years 또는 since 2023?', '기간 앞에는 for, 시작 시점 앞에는 since를 쓴다고 설명해요.'],
+  ['완성학습', '제 말로 설명할 수 있어요.', completionStudy, 'for three years 또는 since 2023?', '기간에는 for, 시작 시점에는 since를 쓴다고 설명하고, 각각 예문을 한 문장씩 써요.'],
   ['스공셀테', '혼자서도 해냈어요.', '스스로 공부하고 스스로 테스트합니다. 답을 가리고 말한 뒤 헷갈린 카드만 다시 꺼냅니다.', '그녀는 이곳에 3년째 살고 있어요.', '카드 없이도 문장이 떠오르면 O. 아직 막히면 다음 수업에서 다시 물어봐요.'],
 ];
 
