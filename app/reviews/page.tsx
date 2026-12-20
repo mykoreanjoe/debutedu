@@ -132,7 +132,7 @@ const ReviewsPage = () => {
                 <div className="mt-8">
                     <Button asChild className="w-full text-lg py-6 bg-[#03C75A] hover:bg-[#03B352] text-white" size="lg">
                         <Link href="https://booking.naver.com/booking/13/bizes/1068331" target="_blank" rel="noopener noreferrer">
-                            레벨테스트 예약하기
+                            레벨테스트 예약
                         </Link>
                     </Button>
                 </div>

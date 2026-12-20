@@ -46,7 +46,7 @@ export default function HomePage() {
             <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
               <Button asChild size="lg" className="bg-[#03C75A] hover:bg-[#03B352] text-white shadow-lg transition-transform transform hover:scale-105">
                 <a href="https://booking.naver.com/booking/13/bizes/1068331" target="_blank" rel="noopener noreferrer">
-                  <Calendar className="mr-2 h-5 w-5" /> 테스트 예약
+                  <Calendar className="mr-2 h-5 w-5" /> 레벨테스트 예약
                 </a>
               </Button>
               <Button asChild size="lg" className="bg-[#FEE500] hover:bg-[#f2da00] text-gray-800 shadow-lg transition-transform transform hover:scale-105">
@@ -56,7 +56,7 @@ export default function HomePage() {
               </Button>
               <Button asChild size="lg" variant="ghost" className="transition-colors">
                 <Link href="/why-debut">
-                  WHY DEBUT <ArrowRight className="ml-2 h-5 w-5" />
+                  데뷰 학습법 <ArrowRight className="ml-2 h-5 w-5" />
                 </Link>
               </Button>
             </div>

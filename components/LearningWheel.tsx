@@ -1,5 +1,7 @@
 'use client';
 
+import { philosophy } from './brand';
+import Image from 'next/image';
 import PressLink from './PressLink';
 import { completionStudy } from '@/components/completionStudy';
 import React, { useState } from 'react';
@@ -24,8 +26,8 @@ export default function LearningWheel() {
         <div className="mx-auto max-w-5xl">
           <div className="text-center">
             <p className="text-sm font-bold tracking-widest text-blue-800">DEBUT LEARNING WHEEL</p>
-            <h2 id="wheel-title" className="mt-3 text-3xl font-extrabold tracking-tight text-slate-900 md:text-4xl">배운 것을, 내 실력으로.</h2>
-            <p className="mt-4 leading-7 text-slate-600">수업에서 이해하고, 완성학습에서 설명하고, 스공셀테로 혼자 해냅니다.</p>
+            <h2 id="wheel-title" className="mt-3 text-3xl font-extrabold tracking-tight text-slate-900 md:text-4xl">{philosophy}</h2>
+            <p className="mt-4 leading-7 text-slate-600">한 문장을 배우고, 직접 설명하고, 혼자 말하기까지 세 단계를 체험해 보세요.</p>
           </div>
           <div className="mt-8 grid items-center gap-6 md:grid-cols-2">
             <div role="group" aria-label="학습 단계 선택" className="relative mx-auto aspect-square w-full max-w-[340px]">
@@ -65,19 +67,33 @@ export default function LearningWheel() {
       </section>
       <section className="bg-slate-50 px-5 py-14 text-slate-800" aria-labelledby="tools-title">
         <div className="mx-auto max-w-5xl">
-          <h2 id="tools-title" className="text-center text-2xl font-bold md:text-3xl">데뷰는 공부한 흔적을 어떻게 볼까요?</h2>
+          <h2 id="tools-title" className="text-center text-2xl font-bold md:text-3xl">선생님은 어떻게 함께하나요?</h2>
+          <p className="mx-auto mt-4 max-w-2xl text-center leading-7 text-slate-600">담임 선생님은 아이와 다음 목표를 정하고, 스터디 매니저 선생님은 수업 후 스피킹·라이팅 과제를 확인합니다.</p>
           <div className="mt-7 grid gap-5 md:grid-cols-2">
             <article className="rounded-2xl border border-slate-200 bg-white p-6">
               <h3 className="text-xl font-bold text-blue-800">스터디북 · 공부의 흐름을 봅니다</h3>
-              <p className="my-4 leading-7">아이가 오늘 목표와 배운 내용을 자기 말로 적습니다. 선생님은 어디에서 막혔고 다음에 무엇을 해 볼지 함께 짚습니다.</p>
+              <p className="my-4 leading-7">아이가 오늘의 목표와 배운 내용을 자기 말로 적습니다. 선생님은 어디에서 막혔고 다음에 무엇을 해 볼지 함께 짚습니다.</p>
               <p className="border-l-2 border-blue-300 pl-4 text-sm leading-6 text-slate-600">기록 예시<br/>오늘은 for와 since를 구별했다. 내일은 책을 덮고 내 이야기로 두 문장을 만들어 보자.</p>
             </article>
             <article className="rounded-2xl border border-slate-200 bg-white p-6">
               <h3 className="text-xl font-bold text-indigo-700">스터디카드 · 다시 해낸 것을 봅니다</h3>
-              <p className="my-4 leading-7">헷갈린 내용 하나를 질문으로 만듭니다. 답을 가리고 직접 말한 뒤, △와 X를 모아 다시 도전합니다.</p>
+              <p className="my-4 leading-7">헷갈린 내용 하나를 질문으로 만듭니다. 답을 가리고 말해 봅니다. 맞히면 O, 헷갈리면 △, 틀리면 X를 표시하고 △와 X부터 다시 연습합니다.</p>
               <p className="border-l-2 border-indigo-300 pl-4 text-sm leading-6 text-slate-600">카드 예시<br/>앞면　3년 동안 / 2023년부터<br/>뒷면　for three years / since 2023</p>
             </article>
           </div>
+          <details className="mt-5 rounded-xl border border-slate-200 bg-white px-5">
+            <summary className="cursor-pointer py-4 font-semibold text-blue-800">스터디북 실물 예시와 복습 방법 보기</summary>
+            <div className="grid gap-4 pb-4 sm:grid-cols-3">
+              {[['mission_checklist_sample','학습 계획표'],['sample_nouns_notes','명사 학습 기록'],['sample_adj_adv_notes','형용사와 부사 정리']].map(([file,label])=>(
+                <figure key={file}>
+                  <Image src={'/images/studybook_'+file+'.jpg'} alt={label} width={520} height={390} className="h-48 w-full rounded-lg object-contain"/>
+                  <figcaption className="mt-2 text-center text-sm">{label}</figcaption>
+                </figure>
+              ))}
+            </div>
+            <p className="pb-4 leading-7">수업에서 놓친 어휘와 문법을 스터디북에 정리합니다. 혼자 설명하기 어려운 내용은 카드에 옮기고, 데뷰 학습관에서 연습한 뒤 다시 확인합니다.</p>
+            <a className="inline-block pb-5 font-semibold text-blue-800 hover:underline" href="https://blog.naver.com/ourdebut/224499359818" target="_blank" rel="noopener noreferrer">블로그에서 복습 사례 읽기 ↗</a>
+          </details>
           <p className="mt-6 text-center font-semibold text-slate-700">어제 △였던 문장을 오늘 혼자 말할 수 있다면, 그게 성장입니다.</p>
         </div>
       </section>

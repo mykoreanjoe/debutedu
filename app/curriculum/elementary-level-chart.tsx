@@ -34,27 +34,27 @@ const yAxisLabels: LevelYAxis[] = [
 export const chartCourses: Course[] = [
   // 1년차 (컬럼 1-2)
   { id: 'DK', length: '3m', gridRowStart: 9, gridColStart: 1, color: '#FBBF24', textColor: '#78350F' }, // PK 레벨, 1번째 컬럼
-  { id: 'DK*', length: '3m', gridRowStart: 9, gridColStart: 2, color: '#FBBF24', textColor: '#78350F' },// PK 레벨, 2번째 컬럼
+  { id: 'DK+', length: '3m', gridRowStart: 9, gridColStart: 2, color: '#FBBF24', textColor: '#78350F' },// PK 레벨, 2번째 컬럼
   { id: 'D1', length: '3m', gridRowStart: 8, gridColStart: 2, color: '#A3E635', textColor: '#3F6212' },   // G1 레벨, 2번째 컬럼
-  { id: 'D1*', length: '3m', gridRowStart: 8, gridColStart: 3, color: '#A3E635', textColor: '#3F6212' }, // G1 레벨, 3번째 컬럼
+  { id: 'D1+', length: '3m', gridRowStart: 8, gridColStart: 3, color: '#A3E635', textColor: '#3F6212' }, // G1 레벨, 3번째 컬럼
   // 2년차 (컬럼 3-4)
   { id: 'D2', length: '3m', gridRowStart: 7, gridColStart: 3, color: '#FB923C', textColor: '#FFFFFF' },   // G2 레벨, 3번째 컬럼
-  { id: 'D2*', length: '3m', gridRowStart: 7, gridColStart: 4, color: '#FB923C', textColor: '#FFFFFF' }, // G2 레벨, 4번째 컬럼
+  { id: 'D2+', length: '3m', gridRowStart: 7, gridColStart: 4, color: '#FB923C', textColor: '#FFFFFF' }, // G2 레벨, 4번째 컬럼
   // 3년차 (컬럼 5-6)
   { id: 'D3', length: '3m', gridRowStart: 6, gridColStart: 5, color: '#F87171', textColor: '#FFFFFF' },   // G3 레벨, 5번째 컬럼
-  { id: 'D3*', length: '3m', gridRowStart: 6, gridColStart: 6, color: '#F87171', textColor: '#FFFFFF' }, // G3 레벨, 6번째 컬럼
+  { id: 'D3+', length: '3m', gridRowStart: 6, gridColStart: 6, color: '#F87171', textColor: '#FFFFFF' }, // G3 레벨, 6번째 컬럼
   // 4년차 (컬럼 7-8)
   { id: 'D4', length: '3m', gridRowStart: 5, gridColStart: 7, color: '#EC4899', textColor: '#FFFFFF' },   // G4 레벨, 7번째 컬럼
-  { id: 'D4*', length: '3m', gridRowStart: 5, gridColStart: 8, color: '#EC4899', textColor: '#FFFFFF' }, // G4 레벨, 8번째 컬럼
+  { id: 'D4+', length: '3m', gridRowStart: 5, gridColStart: 8, color: '#EC4899', textColor: '#FFFFFF' }, // G4 레벨, 8번째 컬럼
   // 5년차 (컬럼 9-10)
   { id: 'D5', length: '3m', gridRowStart: 4, gridColStart: 9, color: '#EF4444', textColor: '#FFFFFF' },   // G5 레벨, 9번째 컬럼
-  { id: 'D5*', length: '3m', gridRowStart: 4, gridColStart: 10, color: '#EF4444', textColor: '#FFFFFF' },// G5 레벨, 10번째 컬럼
+  { id: 'D5+', length: '3m', gridRowStart: 4, gridColStart: 10, color: '#EF4444', textColor: '#FFFFFF' },// G5 레벨, 10번째 컬럼
   { id: 'D6', length: '3m', gridRowStart: 3, gridColStart: 10, color: '#6B7280', textColor: '#FFFFFF' },  // G6 레벨, 10번째 컬럼
-  { id: 'D6*', length: '3m', gridRowStart: 3, gridColStart: 11, color: '#6B7280', textColor: '#FFFFFF' },// G6 레벨, 11번째 컬럼
-  // 6년차 (컬럼 11-12) - D7은 D6* 바로 위, 11번째 컬럼부터 시작한다고 가정 (이미지상 D Elite/Creator와 겹치므로 조정)
+  { id: 'D6+', length: '3m', gridRowStart: 3, gridColStart: 11, color: '#6B7280', textColor: '#FFFFFF' },// G6 레벨, 11번째 컬럼
+  // 6년차 (컬럼 11-12) - D7은 D6+ 바로 위, 11번째 컬럼부터 시작한다고 가정 (이미지상 D Elite/Creator와 겹치므로 조정)
   { id: 'D7', length: '3m', gridRowStart: 2, gridColStart: 11, color: '#4B5563', textColor: '#FFFFFF' },  // G7 레벨, 11번째 컬럼
-  { id: 'D7*', length: '3m', gridRowStart: 2, gridColStart: 12, color: '#4B5563', textColor: '#FFFFFF' },// G7 레벨, 12번째 컬럼
-  // 최상위 레벨 (컬럼 12-13) - D Elite/Creator는 D7* 바로 위, 12번째 컬럼부터 시작한다고 가정
+  { id: 'D7+', length: '3m', gridRowStart: 2, gridColStart: 12, color: '#4B5563', textColor: '#FFFFFF' },// G7 레벨, 12번째 컬럼
+  // 최상위 레벨 (컬럼 12-13) - D Elite/Creator는 D7+ 바로 위, 12번째 컬럼부터 시작한다고 가정
   { id: 'D Elite', length: '6m', gridRowStart: 1, gridColStart: 12, color: '#8B5CF6', textColor: '#FFFFFF' }, // G7* 레벨, 12번째 컬럼
   { id: 'D Creator', length: '6m', gridRowStart: 1, gridColStart: 13, color: '#5B21B6', textColor: '#FFFFFF' },// G7* 레벨, 13번째 컬럼
 ];
@@ -62,7 +62,7 @@ export const chartCourses: Course[] = [
 const ElementaryLevelChart = () => {
   const totalGridCols = Math.max(...chartCourses.map(c => (c.gridColStart || 0) + (c.colSpan || 1) -1 ), 13); // 총 컬럼 수 동적 계산 (최소 13개로 가정)
   const yearCourseGroups = 5; // "1년 과정" 그룹 수
-  const colsPerGroup = 2; // 각 "1년 과정" 그룹당 기본 컬럼 수 (DK, D1* 등 2개씩 차지)
+  const colsPerGroup = 2; // 각 "1년 과정" 그룹당 기본 컬럼 수 (DK, D1+ 등 2개씩 차지)
   // D6 이후 레벨들이 차지하는 추가 컬럼 수를 고려하여 가이드라인 및 "1년 과정" 레이블 위치 계산 필요
 
   const mobileLevels = [...yAxisLabels].reverse();
@@ -163,4 +163,4 @@ const ElementaryLevelChart = () => {
   );
 };
 
-export default ElementaryLevelChart; 
+export default ElementaryLevelChart;

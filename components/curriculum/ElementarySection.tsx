@@ -23,7 +23,7 @@ interface ElementarySectionProps {
 const InfoCard = ({ icon: Icon, title, children, className = '' }: { icon: React.ElementType, title: string, children: React.ReactNode, className?: string }) => (
   <div className={`bg-white p-6 rounded-lg shadow-md border border-gray-100 h-full ${className}`}>
     <div className="flex items-center mb-4">
-      <Icon className="w-7 h-7 mr-3 text-cyan-600" />
+      <Icon className="w-7 h-7 mr-3 text-blue-600" />
       <h4 className="text-xl font-bold text-gray-700">{title}</h4>
     </div>
     <div className="text-gray-600 space-y-2 text-sm md:text-base">
@@ -37,24 +37,24 @@ const regularCourseData = {
   title: '초등 정규 과정',
   target: '초등 1~5학년',
   overview: [
-    { label: "수업", description: "단어시험/과제검사 → Lecture → Activity" },
-    { label: "어휘", description: "자체 단어장, 외부" },
-    { label: "컨텐츠", description: "교재 + 서플리먼트" },
+    { label: "수업", description: "단어 시험과 과제 검사 → 개념 이해 → 말하기와 쓰기" },
+    { label: "어휘", description: "자체 단어장과 시중 어휘 교재" },
+    { label: "콘텐츠", description: "교재와 보충 자료" },
     { label: "온라인", description: "AI 학습 플랫폼 사용" },
-    { label: "스터디매니저", description: "학생 개별 미션 케어" },
+    { label: "스터디 매니저 선생님", description: "학생별 과제와 복습 점검" },
     { label: "완성학습", description: completionStudy },
   ],
   integratedLearning: {
     description: '데뷰 영어의 초등 프로그램은 파닉스부터 시작해 중3 수능 대비까지 연결됩니다. 영역별 특성과 학습 방식, 흥미도·성취도가 다르기 때문에 통합형 수업이 중요합니다.',
     coreCompetencies: ['어휘량의 확장', '각 영역별 영어 스킬 내재화'],
-    caseStudy: '유명 영어 도서관 출신 학생들이 리딩 외 영역에서 큰 격차를 보이는 사례가 많습니다. 이는 통합 교육의 중요성을 보여줍니다.',
+    caseStudy: '이야기를 읽은 다음 주인공이 한 일을 직접 말하고, 기억에 남은 문장을 써 봅니다.',
   },
   skillBasedLearning: {
     methods: [
       '픽션/논픽션 학습 방식',
       '직독직해 + 의역 → 문제 풀이 접근',
       '사고력을 요구하는 문항 대비 (추론, 순서 배열 등)',
-      '수능 킬러 문항 유형 기반 구성',
+      '긴 글에서 정답의 근거 찾기',
     ],
     summary: '쉬운 개념부터 점진적으로 난이도를 높여 사고력과 어휘력을 동시에 강화합니다.',
   }
@@ -96,11 +96,11 @@ const ElementaryRegularCourseDetails = () => (
     <>
         <div className="bg-white p-6 md:p-10 rounded-2xl shadow-xl border border-gray-100 mb-16">
             <div className="grid md:grid-cols-2 gap-8">
-                <InfoCard icon={Newspaper} title="클래스 개요">
+                <InfoCard icon={Newspaper} title="초등 수업 안내">
                     <ul className="space-y-3">
                     {regularCourseData.overview.map(item => (
-                        <li key={item.label} className="flex">
-                        <span className="font-semibold text-gray-800 w-28 flex-shrink-0">{item.label}</span>
+                        <li key={item.label} className="grid gap-1 sm:flex sm:gap-3">
+                        <span className="font-semibold text-gray-800 sm:w-28 flex-shrink-0">{item.label}</span>
                         <span>{item.description}</span>
                         </li>
                     ))}
@@ -112,17 +112,17 @@ const ElementaryRegularCourseDetails = () => (
                     <div className="my-3 space-y-2">
                     {regularCourseData.integratedLearning.coreCompetencies.map(c => (
                         <div key={c} className="flex items-center">
-                        <CheckSquare className="w-4 h-4 mr-2 text-cyan-500 flex-shrink-0" />
+                        <CheckSquare className="w-4 h-4 mr-2 text-blue-500 flex-shrink-0" />
                         <span>{c}</span>
                         </div>
                     ))}
                     </div>
-                    <div className="mt-4 p-3 bg-cyan-50/70 rounded-md text-sm italic">
-                    <strong>실제 사례:</strong> {regularCourseData.integratedLearning.caseStudy}
+                    <div className="mt-4 p-3 bg-blue-50/70 rounded-md text-sm italic">
+                    <strong>수업 예시 </strong> {regularCourseData.integratedLearning.caseStudy}
                     </div>
                 </InfoCard>
 
-                <InfoCard icon={Puzzle} title="Skill-Based Learning" className="md:col-span-2">
+                <InfoCard icon={Puzzle} title="읽고 생각하는 연습" className="md:col-span-2">
                     <p className="mb-3">주요 학습 방식은 다음과 같습니다:</p>
                     <ul className="list-disc list-inside space-y-1 pl-2 mb-4">
                     {regularCourseData.skillBasedLearning.methods.map(m => <li key={m}>{m}</li>)}
@@ -140,7 +140,7 @@ const ElementaryRegularCourseDetails = () => (
         </div>
         
         <div>
-            <h3 className="text-3xl font-bold text-cyan-700 text-center mb-8">초등 정규 과정 로드맵 및 레벨 구성</h3>
+            <h3 className="text-3xl font-bold text-blue-700 text-center mb-8">초등 정규 과정 로드맵 및 레벨 구성</h3>
             <div className="space-y-8">
                 <div className="bg-white p-6 md:p-8 rounded-2xl shadow-lg border border-gray-100">
                     <h4 className="text-xl font-semibold text-gray-800 mb-4">초등부 레벨 구성</h4>
@@ -159,7 +159,7 @@ const ElementaryRegularCourseDetails = () => (
         </div>
 
         <div className="text-center pt-12">
-            <Button asChild size="lg" variant="outline" className="border-cyan-600 text-cyan-600 hover:bg-cyan-50 hover:text-cyan-700">
+            <Button asChild size="lg" variant="outline" className="border-blue-600 text-blue-600 hover:bg-blue-50 hover:text-blue-700">
                 <Link href="/timetable#elementary">
                     <Calendar className="mr-2 h-5 w-5" /> 초등부 시간표 바로가기
                 </Link>
@@ -182,7 +182,7 @@ const ElementaryIntensiveCourseDetails = () => (
     </div>
 
     <div className="grid md:grid-cols-2 gap-8">
-      <InfoCard icon={GraduationCap} title="코스 정보" className="border-purple-200">
+      <InfoCard icon={GraduationCap} title="인텐시브 수업 안내" className="border-purple-200">
         <h5 className="font-bold text-gray-800 mb-2">주요 학습 내용</h5>
         <ul className="list-disc list-inside space-y-1 pl-2 mb-4">
           {intensiveCourseData.mainSubjects.map(s => <li key={s}>{s}</li>)}
@@ -190,8 +190,8 @@ const ElementaryIntensiveCourseDetails = () => (
         <h5 className="font-bold text-gray-800 mt-4 mb-2 border-t pt-4">추가 정보</h5>
         <ul className="space-y-2">
           {intensiveCourseData.additionalInfo.map(item => (
-            <li key={item.label} className="flex">
-              <span className="font-semibold text-gray-800 w-24 flex-shrink-0">{item.label}</span>
+            <li key={item.label} className="grid gap-1 sm:flex sm:gap-3">
+              <span className="font-semibold text-gray-800 sm:w-24 flex-shrink-0">{item.label}</span>
               <span>{item.value}</span>
             </li>
           ))}
@@ -239,7 +239,8 @@ const ElementaryIntensiveCourseDetails = () => (
       </div>
     </div>
 
-    <div className="text-center pt-8">
+    <div className="flex flex-wrap justify-center gap-3 pt-8">
+      <Link className="inline-flex min-h-11 items-center px-3 font-semibold text-purple-700" href="/timetable#intensive">초등 인텐시브 시간표 →</Link>
       <Button asChild size="lg" className="bg-[#FEE500] hover:bg-[#f2da00] text-gray-800 shadow-lg transition-transform transform hover:scale-105">
         <Link href="https://pf.kakao.com/_pGxkPn/chat" target="_blank" rel="noopener noreferrer">
           <Users2 className="mr-2 h-5 w-5" /> 초등 인텐시브 과정 상담
@@ -255,8 +256,8 @@ const ElementarySection: React.FC<ElementarySectionProps> = ({ activeTab, setAct
       <SectionTitle
         icon={BookOpen}
         title="초등부 커리큘럼"
-        subtitle="개인의 성장 속도에 맞춰 기본기부터 심화까지, 1:1 맞춤형으로 완성합니다."
-        iconColor="text-cyan-600"
+        subtitle="읽고 말하는 기초부터 중등 영어를 준비하는 인텐시브까지, 아이의 현재 수준에 맞춰 시작합니다."
+        iconColor="text-blue-600"
         titleColor="text-gray-800"
       />
       
@@ -264,13 +265,13 @@ const ElementarySection: React.FC<ElementarySectionProps> = ({ activeTab, setAct
         <TabsList className="grid w-full grid-cols-2 h-14 md:h-16 rounded-xl shadow-inner bg-gray-100 p-1">
           <TabsTrigger
             value="regular"
-            className="rounded-lg text-base"
+            className="rounded-lg text-sm sm:text-base data-[state=active]:bg-blue-700 data-[state=active]:text-white"
           >
             정규 과정
           </TabsTrigger>
           <TabsTrigger
             value="intensive"
-            className="rounded-lg text-base"
+            className="rounded-lg text-sm sm:text-base data-[state=active]:bg-purple-700 data-[state=active]:text-white"
           >
             인텐시브 과정
           </TabsTrigger>

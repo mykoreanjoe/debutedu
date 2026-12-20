@@ -1,3 +1,4 @@
+import { courseColors } from './brand';
 import PressLink from './PressLink';
 import { completionStudy } from '@/components/completionStudy';
 import React from 'react';
@@ -6,13 +7,13 @@ import { ArrowRight, ArrowUpRight, CalendarDays, ChevronDown } from 'lucide-reac
 const steps = [
   ['수업', '배운 내용을 자기 말로 정리하고, 막힌 부분을 스터디북에 표시해요.'],
   ['완성학습', completionStudy],
-  ['스공셀테', '답을 가리고 스스로 테스트해요. 다시 막힌 질문은 다음 수업에서 함께 풀어요.'],
+  ['스공셀테', '스스로 공부하고 스스로 테스트해요. 스터디카드의 답을 가리고 말한 뒤, 막힌 문장은 다음 수업에서 함께 풀어요.'],
 ];
 
 const paths = [
-  { title:'초등', goal:'처음 보는 단어를 읽고, 이야기 한 장면을 영어로 말해요.', color:'bg-blue-50 text-blue-700 border-blue-200', links:[['음절로 단어 읽기','223717075673'],['첫 수업 적응 사례','223681232584'],['파닉스반 소개','223924053006']] },
-  { title:'초등 인텐시브', goal:'긴 문장을 끊어 읽고, 배운 문법을 직접 설명해요.', color:'bg-purple-50 text-purple-700 border-purple-200', links:[['스터디카드 복습 사례','224499359818']] },
-  { title:'중등', goal:'목일중·목동중 내신과 모의고사에서 정답의 근거를 찾아요.', color:'bg-emerald-50 text-emerald-700 border-emerald-200', links:[['목일중 기말고사 자료','224472966000']] },
+  { title:'초등', goal:'처음 보는 단어를 읽고, 이야기 한 장면을 영어로 말해요.', color:courseColors.elementary, links:[['음절로 단어 읽기','223717075673'],['첫 수업 적응 사례','223681232584'],['파닉스반 소개','223924053006']] },
+  { title:'초등 인텐시브', goal:'긴 문장을 끊어 읽고, 배운 문법을 직접 설명해요.', color:courseColors.intensive, links:[['스터디카드 복습 사례','224499359818']] },
+  { title:'중등', goal:'목일중·목동중 내신과 모의고사에서 정답의 근거를 찾아요.', color:courseColors.middle, links:[['목일중 기말고사 자료','224472966000']] },
 ];
 
 export default function HomeGuide() {
@@ -34,7 +35,7 @@ export default function HomeGuide() {
               어제 막힌 문장,<br/><span className="text-indigo-600">오늘은 혼자 말해요.</span>
             </h2>
             <a href="/why-debut#wheel" className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-bold text-blue-800 hover:underline">
-              한 문장으로 수업 체험하기 <ArrowRight size={16} aria-hidden="true"/>
+              한 문장으로 데뷰 학습법 체험하기 <ArrowRight size={16} aria-hidden="true"/>
             </a>
           </div>
           <ol className="relative space-y-5">

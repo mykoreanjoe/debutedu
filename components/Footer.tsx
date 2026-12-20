@@ -1,3 +1,4 @@
+import { philosophy } from './brand';
 import Link from 'next/link';
 import { Phone, MapPin, Edit3, Users, MessageSquare, ShoppingCart } from 'lucide-react'; // 아이콘 추가
 
@@ -19,7 +20,7 @@ const Footer = () => {
         <div>
           <h3 className="text-xl font-semibold text-white mb-4">데뷰 영어학원</h3>
           <p className="text-sm">DEBUT LANGUAGE SCHOOL</p>
-          <p className="text-sm mt-2">서울 양천구 신정동 · 목동 초등·중등 영어</p>
+          <p className="text-sm mt-2">{philosophy}</p>
         </div>
 
         <div>

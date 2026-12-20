@@ -1,233 +1,62 @@
-import { completionStudy } from '@/components/completionStudy';
 import React from 'react';
-import { CalendarDays, Sun, Award, Info, CheckSquare } from 'lucide-react';
+import Link from 'next/link';
+import { courseColors } from '@/components/brand';
+import { completionStudy } from '@/components/completionStudy';
 import { pageInfo } from '../siteInfo';
-import SectionTitle from '@/components/SectionTitle';
-import AnimatedSection from '@/components/AnimatedSection';
-import {
-  Table,
-  TableBody,
-  TableCaption,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
-import { Badge } from '@/components/ui/badge';
 
 export const metadata = pageInfo('/timetable');
 
-// 초등부 데이터
-const elementaryRegularMWF = [
-  { days: "월수금", time: "오후 2:30 ~ 4:05", level: "DK ~ D4" },
-  { days: "월수금", time: "오후 4:10 ~ 5:45", level: "D3 ~ D6" },
-  { days: "화목", time: "오후 3:00 ~ 5:25", level: "D3 ~ D7" },
-  { days: "수요일", time: "오후 5:00 ~ 10:00", level: "수요 클리닉" },
+const groups = [
+  {id:'elementary', title:'초등', color:courseColors.elementary, rows:[
+    ['DK ~ D4','월수금','14:30–16:05'], ['D3 ~ D6','월수금','16:10–17:45'], ['D3 ~ D7','화목','15:00–17:25'],
+  ]},
+  {id:'intensive', title:'초등 인텐시브', color:courseColors.intensive, rows:[
+    ['DI Prep+','월수금','16:10–17:45'], ['인텐시브','월수금','18:00–19:35'], ['인텐시브','화목','18:00–20:25'],
+  ]},
+  {id:'middle', title:'중등', color:courseColors.middle, rows:[
+    ['Start','화목','17:00 시작'], ['Inter+','월수금','16:10–17:45'], ['Master+','월수금','18:00–19:35'],
+    ['Master','월금','17:00–20:00'], ['Master','화목','17:00–20:00'],
+  ]},
+  {id:'high', title:'고등', color:courseColors.high, rows:[
+    ['Inter','월금','19:00–22:00'], ['Inter','화목','19:00 시작'], ['Master','화목','19:00–22:00'],
+  ]},
 ];
-
-const elementaryIntensive = [
-  { days: "월수금", time: "오후 6:00 ~ 7:35", level: "인텐시브" },
-  { days: "화목", time: "오후 6:00 ~ 8:25", level: "인텐시브" },
-];
-
-// 중등부 데이터
-const middleSchoolRegular = [
-  // 월/금 수업
-  { days: "월/금", time: "오후 5:00 ~ 8:00", level: "중등 Master" },
-  { days: "월/금", time: "오후 7:00 ~ 10:00", level: "고등 Inter" },
-  // 화/목 수업
-  { days: "화/목", time: "오후 5:00 ~ 8:00", level: "중등 Master" },
-  { days: "화/목", time: "오후 7:00 ~ 10:00", level: "고등 Master" },
-];
-
-const middleSchoolClinic = [
-  { days: "수요일", time: "오후 5:00 ~ 10:00", level: "수요 클리닉" },
-];
-
-const InfoListItem = ({ children }: { children: React.ReactNode }) => (
-    <li className="flex items-start text-sm text-gray-600">
-        <CheckSquare className="w-4 h-4 mr-2.5 mt-0.5 flex-shrink-0 text-sky-600" />
-        <span>{children}</span>
-    </li>
-);
 
 export default function TimetablePage() {
   return (
-    <div className="bg-slate-50">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20">
-        <AnimatedSection>
-            <SectionTitle as="h1"
-                icon={CalendarDays}
-                title="시간표 안내"
-                subtitle="시간표의 종료 시각은 정규 수업 기준입니다. 하원 시각은 수업 종료 후 30분~1시간 뒤입니다."
-                iconColor="text-blue-600"
-            />
-        </AnimatedSection>
-
-        {/* --- 초등부 시간표 --- */}
-        <AnimatedSection>
-            <section id="elementary" className="mt-12 mb-16">
-                <h2 className="text-2xl md:text-3xl font-bold text-sky-700 mb-6 pb-3 border-b-2 border-sky-100 flex items-center">
-                    <Sun className="w-8 h-8 mr-3 text-sky-500" />초등부 시간표
-                </h2>
-                <div className="bg-white p-6 md:p-8 rounded-xl shadow-md border border-gray-100">
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                        <div>
-                            <h3 className="text-xl font-semibold text-sky-700 mb-5">정규</h3>
-                            <div className="bg-sky-50/30 rounded-lg p-4">
-                                <Table>
-                                    <TableCaption className="caption-top text-base font-medium text-sky-700 mb-3">초등부 정규반</TableCaption>
-                                    <TableHeader>
-                                        <TableRow className="bg-sky-100/50">
-                                            <TableHead className="w-[120px] text-sky-900 py-3">요일</TableHead>
-                                            <TableHead className="w-[140px] text-sky-900 py-3">시간</TableHead>
-                                            <TableHead className="min-w-[120px] text-sky-900 py-3">레벨</TableHead>
-                                        </TableRow>
-                                    </TableHeader>
-                                    <TableBody>
-                                        {elementaryRegularMWF.map((c) => (
-                                            <TableRow key={`${c.days}-${c.time}`} className="hover:bg-sky-50">
-                                                <TableCell className="font-medium text-sky-800 py-3 whitespace-nowrap">{c.days}</TableCell>
-                                                <TableCell className="text-sky-700 py-3 whitespace-nowrap">{c.time}</TableCell>
-                                                <TableCell className="text-sky-700 py-3 whitespace-nowrap">{c.level}</TableCell>
-                                            </TableRow>
-                                        ))}
-                                    </TableBody>
-                                </Table>
-                            </div>
-                        </div>
-                        
-                        <div>
-                            <h3 className="text-xl font-semibold text-purple-700 mb-5">인텐시브</h3>
-                            <div className="bg-purple-50/30 rounded-lg p-4">
-                                <Table>
-                                    <TableCaption className="caption-top text-base font-medium text-purple-700 mb-3">초등부 인텐시브반</TableCaption>
-                                    <TableHeader>
-                                        <TableRow className="bg-purple-100/50">
-                                            <TableHead className="w-[120px] text-purple-900 py-3">요일</TableHead>
-                                            <TableHead className="w-[140px] text-purple-900 py-3">시간</TableHead>
-                                            <TableHead className="min-w-[120px] text-purple-900 py-3">레벨</TableHead>
-                                        </TableRow>
-                                    </TableHeader>
-                                    <TableBody>
-                                        {elementaryIntensive.map((c) => (
-                                            <TableRow key={`${c.days}-${c.time}`} className="hover:bg-purple-50">
-                                                <TableCell className="font-medium text-purple-800 py-3 whitespace-nowrap">{c.days}</TableCell>
-                                                <TableCell className="text-purple-700 py-3 whitespace-nowrap">{c.time}</TableCell>
-                                                <TableCell className="text-purple-700 py-3 whitespace-nowrap">{c.level}</TableCell>
-                                            </TableRow>
-                                        ))}
-                                    </TableBody>
-                                </Table>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div className="mt-8 pt-6 border-t border-gray-200">
-                        <h4 className="font-semibold text-gray-700 mb-4 flex items-center">
-                            <Info className="w-4 h-4 mr-2 text-sky-600" />참고 사항
-                        </h4>
-                        <ul className="space-y-2.5">
-                            <InfoListItem>교재: 자체/외부 교재 구성</InfoListItem>
-                            <InfoListItem>데뷰 데이: 월 1회 토요일 이벤트 행사 진행</InfoListItem>
-                            <InfoListItem>모든 학생은 수업 후 30분~1시간 동안 완성학습에 참여하고 과제 검사를 받은 뒤 하원합니다.</InfoListItem>
-                            <InfoListItem>수업 시간: 월수금반 95분 수업 (주 3회), 화목반 145분 수업 (주 2회)</InfoListItem>
-                        </ul>
-                    </div>
-                </div>
-            </section>
-        </AnimatedSection>
-        
-        {/* --- 중등부 시간표 --- */}
-        <AnimatedSection>
-            <section id="middle">
-                <h2 className="text-2xl md:text-3xl font-bold text-indigo-700 mb-6 pb-3 border-b-2 border-indigo-100 flex items-center">
-                    <Award className="w-8 h-8 mr-3 text-indigo-500" />중등부 시간표
-                </h2>
-                <div className="bg-white p-6 md:p-8 rounded-xl shadow-md border border-gray-100">
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                        <div>
-                            <h3 className="text-xl font-semibold text-indigo-700 mb-5">정규</h3>
-                            <div className="bg-indigo-50/30 rounded-lg p-4">
-                                <Table>
-                                    <TableCaption className="caption-top text-base font-medium text-indigo-700 mb-3">중등부 정규반</TableCaption>
-                                    <TableHeader>
-                                        <TableRow className="bg-indigo-100/50">
-                                            <TableHead className="w-[120px] text-indigo-900 py-3">요일</TableHead>
-                                            <TableHead className="w-[140px] text-indigo-900 py-3">시간</TableHead>
-                                            <TableHead className="min-w-[120px] text-indigo-900 py-3">레벨</TableHead>
-                                        </TableRow>
-                                    </TableHeader>
-                                    <TableBody>
-                                        {middleSchoolRegular.map((c) => (
-                                            <TableRow key={`${c.days}-${c.time}`} className="hover:bg-indigo-50">
-                                                <TableCell className="font-medium text-indigo-800 py-3 whitespace-nowrap">{c.days}</TableCell>
-                                                <TableCell className="text-indigo-700 py-3 whitespace-nowrap">{c.time}</TableCell>
-                                                <TableCell className="text-indigo-700 py-3 whitespace-nowrap">{c.level}</TableCell>
-                                            </TableRow>
-                                        ))}
-                                    </TableBody>
-                                </Table>
-                            </div>
-                        </div>
-
-                        <div>
-                            <h3 className="text-xl font-semibold text-red-700 mb-5">클리닉</h3>
-                            <div className="bg-red-50/30 rounded-lg p-4">
-                                <Table>
-                                    <TableCaption className="caption-top text-base font-medium text-red-700 mb-3">중등부 클리닉반</TableCaption>
-                                    <TableHeader>
-                                        <TableRow className="bg-red-100/50">
-                                            <TableHead className="w-[120px] text-red-900 py-3">요일</TableHead>
-                                            <TableHead className="w-[140px] text-red-900 py-3">시간</TableHead>
-                                            <TableHead className="min-w-[120px] text-red-900 py-3">레벨</TableHead>
-                                        </TableRow>
-                                    </TableHeader>
-                                    <TableBody>
-                                        {middleSchoolClinic.map((c) => (
-                                            <TableRow key={`${c.days}-${c.time}`} className="hover:bg-red-50">
-                                                <TableCell className="font-medium text-red-800 py-3 whitespace-nowrap">{c.days}</TableCell>
-                                                <TableCell className="text-red-700 py-3 whitespace-nowrap">{c.time}</TableCell>
-                                                <TableCell className="text-red-700 py-3 whitespace-nowrap">
-                                                    <Badge variant="destructive" className="bg-red-100 text-red-700 hover:bg-red-200">
-                                                        {c.level}
-                                                    </Badge>
-                                                </TableCell>
-                                            </TableRow>
-                                        ))}
-                                    </TableBody>
-                                </Table>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div className="mt-8 pt-6 border-t border-gray-200">
-                        <h4 className="font-semibold text-gray-700 mb-4 flex items-center">
-                            <Info className="w-4 h-4 mr-2 text-indigo-600" />참고 사항
-                        </h4>
-                        <ul className="space-y-2.5">
-                            <InfoListItem>모든 학생은 수업 후 30분~1시간 동안 완성학습에 참여하고 과제 검사를 받은 뒤 하원합니다.</InfoListItem>
-                            <InfoListItem>수요 클리닉: 실력 보충이 필요한 학생은 수요일에 의무적으로 참석해야 합니다. (시간은 학생별 상이)</InfoListItem>
-                            <InfoListItem>수업 시간: 정규반 180분 수업 (주 2회)</InfoListItem>
-                        </ul>
-                    </div>
-                </div>
-            </section>
-        </AnimatedSection>
-
-        {/* --- 완성학습 시간표 --- */}
-        <AnimatedSection>
-            <section id="completion" className="mt-16">
-                <h2 className="text-2xl md:text-3xl font-bold text-emerald-700 mb-6 pb-3 border-b-2 border-emerald-100 flex items-center">
-                    <CheckSquare className="w-8 h-8 mr-3 text-emerald-500" />완성학습 안내
-                </h2>
-                <div className="bg-white p-6 md:p-8 rounded-xl shadow-md border border-gray-100">
-                    <p className="font-semibold text-emerald-800 mb-3">수업 종료 → 완성학습 30분~1시간 → 과제 검사 → 하원</p>
-                    <p className="text-gray-700 leading-relaxed">{completionStudy}</p>
-                </div>
-            </section>
-        </AnimatedSection>
+    <div className="mx-auto max-w-5xl break-keep px-4 py-10 text-slate-900">
+      <h1 className="text-center text-3xl font-extrabold">반별 수업 시간표</h1>
+      <p className="mt-4 text-center leading-7">표에는 정규 수업 시간이 표시됩니다. 수업이 끝나면 <a className="font-bold text-blue-800 underline" href="#completion">완성학습 30분~1시간</a> 후 하원합니다.</p>
+      <nav aria-label="과정별 시간표" className="my-6 flex flex-wrap justify-center gap-2">
+        {groups.map(g=><a key={g.id} href={'#'+g.id} className={'rounded-full border px-3 py-3 text-sm font-bold '+g.color}>{g.title}</a>)}
+      </nav>
+      <div className="grid items-start gap-5 md:grid-cols-2">
+        {groups.map(g=>(
+          <section key={g.id} id={g.id} className="scroll-mt-20 overflow-hidden rounded-2xl border border-slate-200 bg-white">
+            <h2 className={'border-b px-4 py-3 text-xl font-bold '+g.color}>{g.title}</h2>
+            <table className="w-full text-center text-sm tabular-nums sm:text-base">
+              <caption className="sr-only">{g.title} 정규 수업 시간</caption>
+              <thead className="bg-slate-50 text-xs text-slate-600"><tr><th className="py-3">반</th><th>요일</th><th>시간</th></tr></thead>
+              <tbody>{g.rows.map(([level,days,time])=>(
+                <tr className="border-t border-slate-100" key={level+days}>
+                  <th scope="row" className="py-3 font-semibold">{level}</th><td>{days}</td><td>{time}</td>
+                </tr>
+              ))}</tbody>
+            </table>
+          </section>
+        ))}
       </div>
+      <p className="mt-4 text-sm leading-6 text-slate-600">시작 시각만 표시된 반은 <a className="font-semibold text-blue-800 underline" href="https://pf.kakao.com/_pGxkPn/chat" target="_blank" rel="noopener noreferrer">카카오톡 상담</a>에서 종료 시각을 확인하실 수 있습니다.</p>
+      <section id="completion" className="my-6 scroll-mt-20 rounded-2xl bg-blue-50 p-5 md:p-7">
+        <h2 className="text-xl font-bold text-blue-800">완성학습과 하원</h2>
+        <p className="mt-3 leading-7">{completionStudy}</p>
+        <p className="mt-3 text-sm text-blue-900">예를 들어 17:45에 수업이 끝나면 18:15~18:45에 하원합니다.</p>
+      </section>
+      <details className="rounded-2xl border p-5">
+        <summary className="cursor-pointer font-bold">수요 클리닉 · 초등 및 중등</summary>
+        <p className="mt-3 leading-7">수요일 17:00~22:00 사이에 학생별로 진행합니다. 중등부에서 실력 보충이 필요한 학생은 의무적으로 참여합니다.</p>
+      </details>
+      <div className="mt-6 text-center"><Link className="inline-block py-3 font-bold text-blue-800" href="/curriculum#levels">과정별 레벨 비교하기 →</Link></div>
     </div>
   );
 }

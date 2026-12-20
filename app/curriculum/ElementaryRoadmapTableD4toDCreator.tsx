@@ -5,10 +5,10 @@ const nonLiteratureText = 'Oxford Read and Discover 외 다양한 분야의 컨�
 const grammarText = '초등 영문법 777 및 국내 ELT 문법 교재 사용';
 
 const roadmapDataD4toDCreator = [
-    { level: 'D4, D4*', nationalLevel: '중1 ~ 중2', usLevel: 'G4', achievementTarget: '토셀 Junior 4~3급', vocabulary: '800+', usCurriculum: usCurriculumText, nonLiterature: nonLiteratureText, grammar: grammarText },
-    { level: 'D5, D5*', nationalLevel: '중2 ~ 중3', usLevel: 'G5', achievementTarget: '토셀 Junior 3~2급', vocabulary: '800+', usCurriculum: usCurriculumText, nonLiterature: nonLiteratureText, grammar: grammarText },
-    { level: 'D6, D6*', nationalLevel: '중3 ~ 고1', usLevel: 'G6', achievementTarget: '토셀 Junior 2~1급', vocabulary: '800+', usCurriculum: usCurriculumText, nonLiterature: nonLiteratureText, grammar: grammarText },
-    { level: 'D7, D7*', nationalLevel: '고1 ~ 고2', usLevel: 'G6+', achievementTarget: '토셀 High Junior 3~2급', vocabulary: '1,000+', usCurriculum: usCurriculumText, nonLiterature: nonLiteratureText, grammar: grammarText },
+    { level: 'D4, D4+', nationalLevel: '중1 ~ 중2', usLevel: 'G4', achievementTarget: '토셀 Junior 4~3급', vocabulary: '800+', usCurriculum: usCurriculumText, nonLiterature: nonLiteratureText, grammar: grammarText },
+    { level: 'D5, D5+', nationalLevel: '중2 ~ 중3', usLevel: 'G5', achievementTarget: '토셀 Junior 3~2급', vocabulary: '800+', usCurriculum: usCurriculumText, nonLiterature: nonLiteratureText, grammar: grammarText },
+    { level: 'D6, D6+', nationalLevel: '중3 ~ 고1', usLevel: 'G6', achievementTarget: '토셀 Junior 2~1급', vocabulary: '800+', usCurriculum: usCurriculumText, nonLiterature: nonLiteratureText, grammar: grammarText },
+    { level: 'D7, D7+', nationalLevel: '고1 ~ 고2', usLevel: 'G6+', achievementTarget: '토셀 High Junior 3~2급', vocabulary: '1,000+', usCurriculum: usCurriculumText, nonLiterature: nonLiteratureText, grammar: grammarText },
     { level: 'D ELITE', nationalLevel: '고2 심화', usLevel: 'G7+', achievementTarget: '토셀 Junior, 수능 모의고사 3등급 이상', vocabulary: '1,000+', usCurriculum: usCurriculumText, nonLiterature: nonLiteratureText, grammar: grammarText },
     { level: 'D CREATOR', nationalLevel: '수준 이상', usLevel: 'G7+', achievementTarget: '토셀 Junior, 수능 모의고사 3등급 이상', vocabulary: '1,000+', usCurriculum: usCurriculumText, nonLiterature: nonLiteratureText, grammar: grammarText },
 ];
@@ -65,4 +65,4 @@ const ElementaryRoadmapTableD4toDCreator = () => {
     );
 };
 
-export default ElementaryRoadmapTableD4toDCreator; 
+export default ElementaryRoadmapTableD4toDCreator;

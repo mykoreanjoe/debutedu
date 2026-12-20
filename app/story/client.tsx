@@ -1,15 +1,16 @@
 "use client";
 
+import { philosophy } from '@/components/brand';
 import React from 'react';
 import Image from 'next/image';
 import { BookOpen, Target, GraduationCap, TrendingUp, Users, MessageCircle, Award } from 'lucide-react';
 import SectionTitle from '@/components/SectionTitle';
 import AnimatedSection from '@/components/AnimatedSection';
 
-const learningDifficulties = [
-  { icon: Target, title: "학습 방법의 부재", description: "부적절한 교재 선정, 잘못된 학습 방법, 영역별 교수법 부재로 인한 혼란" },
-  { icon: TrendingUp, title: "동기 부여의 어려움", description: "흥미를 고려하지 않은 무작정한 반복 학습과 명확한 목표 설정 부재" },
-  { icon: GraduationCap, title: "성과 확인의 불확실성", description: "단기간에 결과를 보기 어렵고, 평가의 정확성과 신뢰성 확보의 어려움" },
+const learningHabits = [
+  { icon: Target, title: '모르고 넘어가지 않는다', description: '막힌 문장을 찾아 스터디북에 질문으로 남깁니다.' },
+  { icon: TrendingUp, title: '대충 하지 않는다', description: '답을 가리고 직접 말하거나 쓰며 다시 확인합니다.' },
+  { icon: GraduationCap, title: '최고의 나를 완성한다', description: '혼자 해낸 일을 기록하고 다음에 도전할 목표를 세웁니다.' },
 ];
 
 const directorExperience = [
@@ -108,9 +109,9 @@ export default function StoryPageClient() {
         <AnimatedSection>
             <section className="mb-16 md:mb-20">
                 <h2 className="text-2xl md:text-3xl font-bold text-center mb-4 text-gray-800">데뷰의 교육 철학</h2>
-                <p className="text-center text-gray-600 mb-12 max-w-2xl mx-auto">데뷰는 학생들이 겪는 영어 학습의 본질적인 어려움을 이해하고, 이를 해결하기 위해 존재합니다.</p>
+                <p className="text-center text-gray-600 mb-12 max-w-2xl mx-auto"><strong className="block mb-3 text-2xl text-blue-800">{philosophy}</strong>어제 막혔던 문장을 오늘 혼자 설명할 때, 아이는 자신의 성장을 직접 확인합니다.</p>
                 <div className="grid md:grid-cols-3 gap-6">
-                {learningDifficulties.map((item, index) => (
+                {learningHabits.map((item, index) => (
                     <div key={index} className="bg-white p-6 rounded-xl shadow-md border border-gray-100 text-center flex flex-col items-center">
                         <item.icon className="w-12 h-12 text-indigo-500 mb-4" />
                         <h3 className="text-lg font-semibold text-gray-800 mb-2">{item.title}</h3>

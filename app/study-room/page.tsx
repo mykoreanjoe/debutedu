@@ -37,8 +37,8 @@ const StudyRoomPage = () => {
       <div className="container mx-auto px-4">
         <SectionTitle as="h1"
           icon={BookHeadphones}
-          title="재원생 학습관"
-          subtitle="데뷰 학생들을 위한 학습 공간입니다. 온라인 학습 지도를 열거나 기존 스터디룸에 입장할 수 있어요."
+          title="데뷰 학습관"
+          subtitle="재원생은 입장 코드로 학습 지도를 열어요. 기존 스터디룸은 아래 비밀번호로 입장하세요."
           iconColor="text-blue-600"
           titleColor="text-blue-800"
         />
@@ -48,7 +48,7 @@ const StudyRoomPage = () => {
             <Compass className="size-7" />
           </span>
           <p className="mb-1 text-sm font-semibold text-amber-200">학습 지도 안내소</p>
-          <h2 id="learning-map-title" className="text-2xl font-bold text-white">데뷰 온라인 학습관</h2>
+          <h2 id="learning-map-title" className="text-2xl font-bold text-white">온라인 학습 지도</h2>
           <p className="mt-2 text-base text-blue-100">
             코드를 입력하고 여우 탐험가와 함께 오늘의 학습을 시작해 보세요.
           </p>

@@ -1,15 +1,16 @@
+import { courseColors } from './brand';
 import React from 'react';
 import { chartCourses } from '../app/curriculum/elementary-level-chart';
 
 const courses = [
   {
-    title: '초등', accent: 'bg-blue-50 text-blue-700 border-blue-200',
+    title: '초등', accent: courseColors.elementary,
     goal: '소리와 글자를 연결하고, 읽은 이야기를 자기 말로 표현해요.',
     rows: Array.from({length:9},(_,i)=>chartCourses.filter(c=>c.gridRowStart===9-i)),
     practice: '읽은 이야기에서 기억에 남는 문장을 골라 말해 봅니다.',
   },
   {
-    title: '초등 인텐시브', accent: 'bg-purple-50 text-purple-700 border-purple-200',
+    title: '초등 인텐시브', accent: courseColors.intensive,
     goal: '영어를 앞에서부터 읽고, 문법을 문장에 적용해요.',
     rows: [
       ['Prep','Prep+','읽고 쓰기'], ['Start','Start+','중등 기초'],
@@ -20,7 +21,7 @@ const courses = [
     practice: '지문을 끊어 읽고 핵심 문장을 말합니다. 틀린 문법 문제는 이유를 설명하고 카드로 재확인합니다.',
   },
   {
-    title: '중등', accent: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+    title: '중등', accent: courseColors.middle,
     goal: '문장의 구조를 분석하고 내신과 모의고사에서 정답의 근거를 찾아요.',
     rows: [
       ['Start','Start+','기본 문법'], ['Inter','Inter+','구문과 독해'],

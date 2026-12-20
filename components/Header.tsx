@@ -6,7 +6,7 @@ import { ArrowUpRight, ChevronRight, Menu, X } from 'lucide-react';
 
 const courses = [
   ['반별 수업 안내', '/curriculum#levels'],
-  ['학습 관리 방법', '/why-debut#wheel'],
+  ['데뷰 학습법', '/why-debut#wheel'],
 ];
 const booking = 'https://booking.naver.com/booking/13/bizes/1068331';
 const row = 'flex min-h-12 items-center justify-between gap-1 rounded-lg px-3 text-base font-semibold hover:bg-blue-50 focus-visible:bg-blue-50 lg:text-sm';
@@ -61,7 +61,7 @@ export default function Header() {
               레벨테스트 예약 <ArrowUpRight size={16} aria-hidden="true"/>
             </a>
             <Link href="/study-room" onClick={close} className="mt-2 flex min-h-11 items-center justify-between border-t border-slate-200 px-3 text-sm text-slate-600 hover:text-blue-800 lg:mt-0 lg:border-t-0 lg:border-l lg:pl-5">
-              재원생 학습관<ChevronRight size={15} className="lg:hidden" aria-hidden="true"/>
+              데뷰 학습관<ChevronRight size={15} className="lg:hidden" aria-hidden="true"/>
             </Link>
           </div>
         </div>

@@ -19,7 +19,7 @@ interface MiddleSchoolSectionProps {
 const InfoCard = ({ icon: Icon, title, children, className = '' }: { icon: React.ElementType, title: string, children: React.ReactNode, className?: string }) => (
   <div className={`bg-white p-6 rounded-lg shadow-md border border-gray-100 h-full ${className}`}>
     <div className="flex items-center mb-4">
-      <Icon className="w-7 h-7 mr-3 text-purple-600" />
+      <Icon className="w-7 h-7 mr-3 text-emerald-600" />
       <h4 className="text-xl font-bold text-gray-700">{title}</h4>
     </div>
     <div className="text-gray-600 space-y-2 text-sm md:text-base">
@@ -32,11 +32,11 @@ const InfoCard = ({ icon: Icon, title, children, className = '' }: { icon: React
 const middleSchoolRegularData = {
   introduction: "중학교는 영어 학습에서 결정적인 전환점입니다. 단순히 어려운 문법과 단어를 넘어, 영어에 대한 태도와 장기적인 실력의 기반이 형성되는 시기이기에, 데뷰는 체계적인 로드맵으로 학생들을 지도합니다.",
   roadmap: [
-    { level: "중등 START/START⁺", duration: "수준별 진행", target: "중등 기본 문법과 구문 이해", details: "직독직해 워크시트, 문법 개념 카드와 오답 설명, 스공셀테" },
-    { level: "중등 INTER/INTER⁺", duration: "각 3개월", target: "중3 모의 3~2등급", details: "중2~3 수준의 독해, 중1~고1 수준의 듣기, 중등 전과정 문법 개념과 문제 풀이" },
-    { level: "중등 MASTER/MASTER⁺", duration: "각 3개월", target: "중3 모의 1등급 / 고1 모의 4~3등급", details: "중등 과정 심화, 고등 과정 맛보기" },
-    { level: "고등 INTER/INTER⁺", duration: "각 6개월", target: "고1 모의 3~2등급", details: "고1~2 수준의 독해, 고2~3 수준의 듣기, 고등 핵심 문법" },
-    { level: "고등 MASTER/MASTER⁺", duration: "각 6개월", target: "고2 모의 2등급 이상", details: "고등 과정 심화 및 수능 실전 대비" },
+    { level: "중등 Start / Start+", duration: "수준별 진행", target: "중등 기본 문법과 구문 이해", details: "직독직해 워크시트, 문법 개념 카드와 오답 설명, 스공셀테" },
+    { level: "중등 Inter / Inter+", duration: "각 3개월", target: "중3 모의 3~2등급", details: "중2~3 수준의 독해, 중1~고1 수준의 듣기, 중등 전과정 문법 개념과 문제 풀이" },
+    { level: "중등 Master / Master+", duration: "각 3개월", target: "중3 모의 1등급 / 고1 모의 4~3등급", details: "중등 과정 심화, 고등 과정 맛보기" },
+    { level: "고등 Inter / Inter+", duration: "각 6개월", target: "고1 모의 3~2등급", details: "고1~2 수준의 독해, 고2~3 수준의 듣기, 고등 핵심 문법" },
+    { level: "고등 Master / Master+", duration: "각 6개월", target: "고2 모의 2등급 이상", details: "고등 과정 심화 및 수능 실전 대비" },
     { level: "수능 ONE", duration: "최소 6개월", target: "고3 모의 2등급 이상", details: "수능 독해 및 문법 완성" },
   ],
 };
@@ -79,22 +79,22 @@ const middleSchoolRecordData = {
 const MiddleSchoolRegularDetails = () => (
     <div className="space-y-12">
         <div className="grid md:grid-cols-2 gap-8">
-            <InfoCard icon={BookCopy} title="중등 정규 과정 소개" className="border-purple-200 md:col-span-1">
+            <InfoCard icon={BookCopy} title="중등 정규 소개" className="border-emerald-200 md:col-span-1">
                 <p>{middleSchoolRegularData.introduction}</p>
             </InfoCard>
-            <InfoCard icon={CalendarCheck} title="수업 후 완성학습" className="border-purple-200 md:col-span-1">
+            <InfoCard icon={CalendarCheck} title="수업 후 완성학습" className="border-emerald-200 md:col-span-1">
                 <p>{completionStudy}</p>
-                <Link href="/timetable" className="inline-block py-3 font-bold text-purple-700 underline">중등 시간표 보기 →</Link>
+                <Link href="/timetable#middle" className="inline-block py-3 font-bold text-emerald-700 underline">중등 시간표 보기 →</Link>
             </InfoCard>
         </div>
         
         <div className="mt-12">
-            <h3 className="text-2xl font-bold text-purple-700 text-center mb-6">중등부 학습 로드맵</h3>
+            <h3 className="text-2xl font-bold text-emerald-700 text-center mb-6">중등에서 고등까지</h3>
             <div className="grid md:grid-cols-2 gap-6">
                 {middleSchoolRegularData.roadmap.map((item, index) => (
-                    <div key={index} className="bg-white p-6 rounded-2xl shadow-lg border border-purple-100 h-full flex flex-col">
-                        <div className="flex items-center space-x-4 mb-3">
-                            <h4 className="text-xl font-semibold text-purple-600">{item.level}</h4>
+                    <div key={index} className={'p-5 rounded-2xl border h-full flex flex-col '+(index<3?'bg-emerald-50 border-emerald-200':'bg-indigo-50 border-indigo-200')}>
+                        <div className="flex flex-wrap items-center gap-2 mb-3">
+                            <h4 className={'text-lg font-semibold '+(index<3?'text-emerald-700':'text-indigo-700')}>{item.level}</h4>
                             <span className="text-sm text-gray-500 pt-1">({item.duration})</span>
                         </div>
                         <div className="pl-2 space-y-2 text-gray-700 flex-grow">
@@ -109,7 +109,7 @@ const MiddleSchoolRegularDetails = () => (
         <div className="text-center pt-8">
             <Button asChild size="lg" className="bg-[#FEE500] hover:bg-[#f2da00] text-gray-800 shadow-lg">
                 <Link href="https://pf.kakao.com/_pGxkPn/chat" target="_blank" rel="noopener noreferrer">
-                    <Users2 className="mr-2 h-5 w-5" /> 중등 정규 과정 상담
+                    <Users2 className="mr-2 h-5 w-5" /> 중등 정규 상담
                 </Link>
             </Button>
         </div>
@@ -119,7 +119,7 @@ const MiddleSchoolRegularDetails = () => (
 const MiddleSchoolRecordDetails = () => (
     <div className="space-y-12">
         <div className="text-center">
-            <h3 className="text-2xl font-bold text-indigo-700">{middleSchoolRecordData.title}</h3>
+            <h3 className="text-2xl font-bold text-emerald-700">{middleSchoolRecordData.title}</h3>
             <p className="text-gray-600 mt-2">대상 학교: {middleSchoolRecordData.targetSchools.join(', ')}</p>
         </div>
         
@@ -150,7 +150,7 @@ const MiddleSchoolRecordDetails = () => (
         <div className="text-center pt-8">
             <Button asChild size="lg" className="bg-[#FEE500] hover:bg-[#f2da00] text-gray-800 shadow-lg">
                 <Link href="https://pf.kakao.com/_pGxkPn/chat" target="_blank" rel="noopener noreferrer">
-                    <Users2 className="mr-2 h-5 w-5" /> 중등 내신 과정 상담
+                    <Users2 className="mr-2 h-5 w-5" /> 중등 내신 상담
                 </Link>
             </Button>
         </div>
@@ -166,17 +166,17 @@ const MiddleSchoolSection: React.FC<MiddleSchoolSectionProps> = ({ activeTab, se
         <SectionTitle
           icon={Target}
           title="중등부 과정"
-          subtitle="내신 완벽 대비부터 수능 1등급까지, 흔들림 없는 실력을 완성합니다."
-          iconColor="text-purple-500"
-          titleColor="text-purple-700"
+          subtitle="학교별 내신을 준비하고, 긴 지문에서 정답의 근거를 찾는 힘을 기릅니다."
+          iconColor="text-emerald-500"
+          titleColor="text-emerald-700"
         />
         <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full max-w-6xl mx-auto">
-          <TabsList className="grid w-full grid-cols-2 bg-purple-50 h-12 rounded-lg">
-            <TabsTrigger value="regular" className="text-base font-semibold data-[state=active]:bg-purple-600 data-[state=active]:text-white">
-              <BookCopy className="w-5 h-5 mr-2" /> 중등 정규 과정
+          <TabsList className="grid w-full grid-cols-2 bg-emerald-50 h-12 rounded-lg">
+            <TabsTrigger value="regular" className="text-sm sm:text-base font-semibold data-[state=active]:bg-emerald-700 data-[state=active]:text-white">
+              <BookCopy className="w-5 h-5 mr-2" /> 중등 정규
             </TabsTrigger>
-            <TabsTrigger value="record" className="text-base font-semibold data-[state=active]:bg-indigo-600 data-[state=active]:text-white">
-              <Target className="w-5 h-5 mr-2" /> 중등 내신 과정
+            <TabsTrigger value="record" className="text-sm sm:text-base font-semibold data-[state=active]:bg-emerald-700 data-[state=active]:text-white">
+              <Target className="w-5 h-5 mr-2" /> 중등 내신
             </TabsTrigger>
           </TabsList>
           <TabsContent value="regular" id="middle-regular-details" className="mt-8 p-6 md:p-10 bg-gray-50/50 rounded-lg shadow-inner border border-gray-200">
@@ -188,7 +188,7 @@ const MiddleSchoolSection: React.FC<MiddleSchoolSectionProps> = ({ activeTab, se
         </Tabs>
         
         <div className="text-center pt-12">
-            <Button asChild size="lg" variant="outline" className="border-purple-600 text-purple-600 hover:bg-purple-50 hover:text-purple-700">
+            <Button asChild size="lg" variant="outline" className="border-emerald-600 text-emerald-600 hover:bg-emerald-50 hover:text-emerald-700">
                 <Link href="/timetable#middle">
                     <Calendar className="mr-2 h-5 w-5" /> 중등부 시간표 바로가기
                 </Link>
