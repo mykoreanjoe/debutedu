@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from 'react';
-import { BookHeadphones, Lock, PartyPopper } from 'lucide-react';
+import { BookHeadphones, Compass, Lock, PartyPopper } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import SectionTitle from '@/components/SectionTitle';
@@ -12,6 +12,13 @@ const StudyRoomPage = () => {
   const [password, setPassword] = useState('');
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [error, setError] = useState('');
+  const [entryError, setEntryError] = useState('');
+
+  React.useEffect(() => {
+    const status = new URLSearchParams(window.location.search).get('entry');
+    if (status === 'invalid') setEntryError('입장 코드가 맞지 않아요. 데뷰에서 받은 코드를 다시 확인해 주세요.');
+    if (status === 'unavailable') setEntryError('지금은 입장 코드를 확인할 수 없어요. 잠시 후 다시 시도해 주세요.');
+  }, []);
 
   const handlePasswordSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -36,18 +43,37 @@ const StudyRoomPage = () => {
           titleColor="text-blue-800"
         />
 
-        <section aria-labelledby="learning-map-title" className="mx-auto mb-8 max-w-md rounded-2xl border border-blue-100 bg-white p-6 text-center shadow-sm md:p-8">
-          <h2 id="learning-map-title" className="text-2xl font-bold text-blue-900">데뷰 온라인 학습관</h2>
-          <p className="mt-2 text-base text-slate-700">
-            여우 탐험가의 학습 지도에서 오늘 공부할 앱을 찾아보세요.
+        <section aria-labelledby="learning-map-title" className="mx-auto mb-8 max-w-md overflow-hidden rounded-3xl border border-blue-200 bg-gradient-to-br from-slate-950 via-blue-950 to-indigo-900 p-6 text-center text-white shadow-xl md:p-8">
+          <span aria-hidden="true" className="mx-auto mb-3 flex size-12 items-center justify-center rounded-2xl border border-amber-200/35 bg-amber-200/10 text-amber-200">
+            <Compass className="size-7" />
+          </span>
+          <p className="mb-1 text-sm font-semibold text-amber-200">학습 지도 안내소</p>
+          <h2 id="learning-map-title" className="text-2xl font-bold text-white">데뷰 온라인 학습관</h2>
+          <p className="mt-2 text-base text-blue-100">
+            코드를 입력하고 여우 탐험가와 함께 오늘의 학습을 시작해 보세요.
           </p>
-          <a
-            href="https://debut-learning-hub.dmanger.chatgpt.site"
-            className="mt-5 inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-blue-700 px-4 py-2 font-semibold text-white hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
-          >
-            데뷰 학습 지도 열기
-          </a>
-          <p className="mt-3 text-sm text-slate-600">접근 권한이 있는 계정으로 로그인해야 열 수 있어요.</p>
+          <form method="post" action="/study-room/entry" className="mt-5 text-left">
+            <label htmlFor="learning-entry-code" className="block font-semibold text-blue-50">
+              데뷰에서 받은 입장 코드
+            </label>
+            <Input
+              id="learning-entry-code"
+              name="code"
+              type="password"
+              required
+              autoComplete="off"
+              maxLength={32}
+              aria-invalid={Boolean(entryError)}
+              aria-describedby={entryError ? 'learning-entry-error' : undefined}
+              placeholder="입장 코드를 입력하세요"
+              className="mt-2 h-11 bg-white text-base text-slate-950"
+            />
+            {entryError && <p id="learning-entry-error" role="alert" className="mt-2 text-sm text-rose-200">{entryError}</p>}
+            <Button type="submit" className="mt-3 min-h-11 w-full bg-amber-200 text-base font-bold text-slate-950 hover:bg-amber-100">
+              학습 지도 열기
+            </Button>
+          </form>
+          <p className="mt-3 text-sm text-blue-100">입장 후 학습관 접근 권한이 있는 계정의 로그인이 필요할 수 있어요.</p>
         </section>
 
         <div className="max-w-md mx-auto">
