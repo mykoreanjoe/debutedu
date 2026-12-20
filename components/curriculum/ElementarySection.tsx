@@ -276,12 +276,12 @@ const ElementarySection: React.FC<ElementarySectionProps> = ({ activeTab, setAct
         </TabsList>
         
         <TabsContent value="regular" className="pt-10" id="elementary-regular-details">
-          <AnimatedSection>
+          <AnimatedSection className="max-lg:opacity-100! max-lg:transform-none!">
             <ElementaryRegularCourseDetails />
           </AnimatedSection>
         </TabsContent>
         <TabsContent value="intensive" className="pt-10" id="elementary-intensive-details">
-          <AnimatedSection>
+          <AnimatedSection className="max-lg:opacity-100! max-lg:transform-none!">
             <ElementaryIntensiveCourseDetails />
           </AnimatedSection>
         </TabsContent>

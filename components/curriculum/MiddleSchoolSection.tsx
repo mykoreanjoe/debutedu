@@ -167,7 +167,7 @@ const MiddleSchoolRecordDetails = () => (
 // --- Main Component ---
 const MiddleSchoolSection: React.FC<MiddleSchoolSectionProps> = ({ activeTab, setActiveTab }) => {
   return (
-    <AnimatedSection>
+    <AnimatedSection className="max-lg:opacity-100! max-lg:transform-none!">
       <section id="middle-school-section" className="py-16 md:py-20">
         <SectionTitle
           icon={Target}
