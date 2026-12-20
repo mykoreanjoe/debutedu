@@ -31,10 +31,24 @@ const StudyRoomPage = () => {
         <SectionTitle
           icon={BookHeadphones}
           title="데뷰 스터디룸"
-          subtitle="데뷰 학생들을 위한 전용 학습 공간입니다. 비밀번호를 입력하여 입장해주세요."
+          subtitle="데뷰 학생들을 위한 학습 공간입니다. 온라인 학습 지도를 열거나 기존 스터디룸에 입장할 수 있어요."
           iconColor="text-blue-600"
           titleColor="text-blue-800"
         />
+
+        <section aria-labelledby="learning-map-title" className="mx-auto mb-8 max-w-md rounded-2xl border border-blue-100 bg-white p-6 text-center shadow-sm md:p-8">
+          <h2 id="learning-map-title" className="text-2xl font-bold text-blue-900">데뷰 온라인 학습관</h2>
+          <p className="mt-2 text-base text-slate-700">
+            여우 탐험가의 학습 지도에서 오늘 공부할 앱을 찾아보세요.
+          </p>
+          <a
+            href="https://debut-learning-hub.dmanger.chatgpt.site"
+            className="mt-5 inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-blue-700 px-4 py-2 font-semibold text-white hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+          >
+            데뷰 학습 지도 열기
+          </a>
+          <p className="mt-3 text-sm text-slate-600">접근 권한이 있는 계정으로 로그인해야 열 수 있어요.</p>
+        </section>
 
         <div className="max-w-md mx-auto">
           {!isAuthenticated ? (
