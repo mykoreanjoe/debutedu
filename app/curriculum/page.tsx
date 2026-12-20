@@ -1,5 +1,6 @@
 "use client";
 
+import LevelOverview from '@/components/LevelOverview';
 import React, { useState } from 'react';
 import AnimatedSection from '@/components/AnimatedSection';
 import { BookOpen, GraduationCap, Target, ArrowRight, Rocket } from 'lucide-react';
@@ -26,7 +27,7 @@ const curriculumData = [
   },
   {
     title: "초등 인텐시브 과정",
-    description: "중등 영어 학습을 완벽하게 대비하는 초등 고학년 집중 과정입니다.",
+    description: "중등 영어를 준비하며 스스로 복습하는 법을 익힙니다.",
     icon: Rocket,
     section: "elementary",
     tabValue: "intensive",
@@ -120,7 +121,8 @@ export default function CurriculumPage() {
           titleColor="text-gray-800"
         />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8 mb-20 md:mb-28">
+        <LevelOverview />
+        <div id="details" className="mt-10 scroll-mt-24 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8 mb-20 md:mb-28">
           {curriculumData.map((card, index) => {
             const anchorId = getAnchorId(card.title);
             return (

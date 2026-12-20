@@ -31,7 +31,7 @@ const yAxisLabels: LevelYAxis[] = [
 
 // 이미지에 맞게 데이터 재조정 (색상, 위치 등)
 // X축 컬럼은 1년 과정을 하나의 그룹으로 보고, 각 그룹 내에서 2개의 레벨(기본, *)을 배치
-const chartCourses: Course[] = [
+export const chartCourses: Course[] = [
   // 1년차 (컬럼 1-2)
   { id: 'DK', length: '3m', gridRowStart: 9, gridColStart: 1, color: '#FBBF24', textColor: '#78350F' }, // PK 레벨, 1번째 컬럼
   { id: 'DK*', length: '3m', gridRowStart: 9, gridColStart: 2, color: '#FBBF24', textColor: '#78350F' },// PK 레벨, 2번째 컬럼

@@ -30,12 +30,8 @@ const InfoCard = ({ icon: Icon, title, children, className = '' }: { icon: React
 // --- Data for Middle School Courses ---
 const middleSchoolRegularData = {
   introduction: "중학교는 영어 학습에서 결정적인 전환점입니다. 단순히 어려운 문법과 단어를 넘어, 영어에 대한 태도와 장기적인 실력의 기반이 형성되는 시기이기에, 데뷰는 체계적인 로드맵으로 학생들을 지도합니다.",
-  schedule: {
-    monWedFri: "주 3회, 각 90분 수업 (예: 5:00-6:30, 6:30-8:00)",
-    tueThu: "주 2회, 각 120분 수업 (예: 5:30-7:30, 7:30-9:30)",
-    note: "정확한 시간은 학년 및 레벨에 따라 상이하므로 상담 시 문의 바랍니다."
-  },
   roadmap: [
+    { level: "중등 START/START⁺", duration: "수준별 진행", target: "중등 기본 문법과 구문 이해", details: "직독직해 워크시트, 문법 개념 카드와 오답 설명, 스공셀테" },
     { level: "중등 INTER/INTER⁺", duration: "각 3개월", target: "중3 모의 3~2등급", details: "중2~3 수준의 독해, 중1~고1 수준의 듣기, 중등 전과정 문법 개념과 문제 풀이" },
     { level: "중등 MASTER/MASTER⁺", duration: "각 3개월", target: "중3 모의 1등급 / 고1 모의 4~3등급", details: "중등 과정 심화, 고등 과정 맛보기" },
     { level: "고등 INTER/INTER⁺", duration: "각 6개월", target: "고1 모의 3~2등급", details: "고1~2 수준의 독해, 고2~3 수준의 듣기, 고등 핵심 문법" },
@@ -86,11 +82,8 @@ const MiddleSchoolRegularDetails = () => (
                 <p>{middleSchoolRegularData.introduction}</p>
             </InfoCard>
             <InfoCard icon={CalendarCheck} title="수업 시간" className="border-purple-200 md:col-span-1">
-                <div className="space-y-2">
-                    <p><strong>월수금 클래스:</strong> {middleSchoolRegularData.schedule.monWedFri}</p>
-                    <p><strong>화목 클래스:</strong> {middleSchoolRegularData.schedule.tueThu}</p>
-                </div>
-                <p className="text-xs text-gray-500 mt-4 italic">{middleSchoolRegularData.schedule.note}</p>
+                <p>요일과 레벨별 수업 시간을 확인하세요.</p>
+                <Link href="/timetable" className="inline-block py-3 font-bold text-purple-700 underline">중등 시간표 보기 →</Link>
             </InfoCard>
         </div>
         

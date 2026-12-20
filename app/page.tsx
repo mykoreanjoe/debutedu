@@ -1,3 +1,5 @@
+import LearningWheel from '@/components/LearningWheel';
+import LevelOverview from '@/components/LevelOverview';
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -21,7 +23,7 @@ export default function HomePage() {
   return (
     <div className="bg-slate-50">
       {/* Hero Section */}
-      <section className="py-12 md:py-16 bg-gradient-to-br from-white via-blue-50 to-indigo-100">
+      <section className="py-24 md:py-32 bg-gradient-to-br from-white via-blue-50 to-indigo-100">
         <div className="container mx-auto px-4 text-center">
           <AnimatedSection>
             <Link href="/">
@@ -46,7 +48,7 @@ export default function HomePage() {
           
           <AnimatedSection delay={0.2}>
             <p className="mt-6 text-md md:text-lg text-gray-700 max-w-2xl mx-auto">
-              목동 초·중등 영어 학습, 수업에서 배운 내용을 혼자 설명할 수 있을 때까지 함께합니다.
+              신목초, 목동초, 목일중, 목동중 학생들을 중심으로 관리하고 있습니다.
             </p>
           </AnimatedSection>
 
@@ -64,16 +66,15 @@ export default function HomePage() {
               </Button>
               <Button asChild size="lg" variant="ghost" className="transition-colors">
                 <Link href="/why-debut">
-                  데뷰의 교육 방식 <ArrowRight className="ml-2 h-5 w-5" />
+                  WHY DEBUT <ArrowRight className="ml-2 h-5 w-5" />
                 </Link>
               </Button>
             </div>
           </AnimatedSection>
-          <a href="#reading" className="mt-6 inline-block rounded py-2 text-sm font-semibold text-blue-800 underline underline-offset-4">
-            목동 학부모를 위한 칼럼과 수업 사례 ↓
-          </a>
         </div>
       </section>
+      <LearningWheel />
+      <LevelOverview />
       <BlogReading />
     </div>
   );
@@ -132,3 +133,4 @@ function BlogReading() {
     </section>
   );
 }
+

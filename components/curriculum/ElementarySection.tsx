@@ -41,7 +41,7 @@ const regularCourseData = {
     { label: "컨텐츠", description: "교재 + 서플리먼트" },
     { label: "온라인", description: "AI 학습 플랫폼 사용" },
     { label: "스터디매니저", description: "학생 개별 미션 케어" },
-    { label: "완성학습", description: "스터디 매니저과 함께 30분~1시간 진행" },
+    { label: "완성학습", description: "스터디 매니저와 함께 30분~1시간 진행" },
   ],
   integratedLearning: {
     description: '데뷰 영어의 초등 프로그램은 파닉스부터 시작해 중3 수능 대비까지 연결됩니다. 영역별 특성과 학습 방식, 흥미도·성취도가 다르기 때문에 통합형 수업이 중요합니다.',
@@ -63,7 +63,7 @@ const regularCourseData = {
 const intensiveCourseData = {
   title: '초등 인텐시브 과정',
   target: '초등 5~6학년',
-  description: '초등 고학년은 중등 영어를 대비하는 매우 중요한 시기입니다. 이 단계에서 기초가 제대로 다져지지 않으면 중학교에서 큰 어려움을 겪을 수 있습니다.',
+  description: '초등 고학년이 문장을 앞에서부터 이해하고, 핵심 구문과 문법을 자기 말로 설명하는 힘을 기릅니다.',
   mainSubjects: ['리딩 & 스피킹', '문법 & 하브루타', '보카 (VOCA)'],
   additionalInfo: [
     { label: '교재', value: '자체/외부 교재 구성' },
@@ -81,7 +81,7 @@ const intensiveCourseData = {
     readingSpeaking: {
       preClass: ['모르는 단어 스터디북 기록', '본문 해석 직접 작성'],
       inClass: ['구문 직독직해', '문제 풀이 및 오답 분석', '문장 Keyword 쓰기'],
-      postClass: ['온라인 학습', '밴드 미션 진행']
+      postClass: ['직독직해와 핵심 문장 말하기', '스터디카드로 스공셀테', '온라인 학습과 밴드 미션']
     },
     grammarHavruta: {
       quote: "문법 용어와 규칙을 쉽고 정확히 익히고, 문제에 적용하여 스스로 설명할 수 있도록 지도합니다.",
