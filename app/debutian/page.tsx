@@ -9,11 +9,11 @@ import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 
 // export const metadata: Metadata = {
-//   title: '데뷰인 | 데뷰 영어 학원',
-//   description: '데뷰 영어 학원의 자랑스러운 데뷰인들을 소개합니다. 아카데믹 챔피언, 스스로학습 챔피언 등 다양한 성과를 확인하세요.',
+//   title: '데뷰인 | 데뷰 영어학원',
+//   description: '데뷰 영어학원의 자랑스러운 데뷰인들을 소개합니다. 아카데믹 챔피언, 스스로학습 챔피언 등 다양한 성과를 확인하세요.',
 //   openGraph: {
-//     title: '데뷰인 | 데뷰 영어 학원',
-//     description: '데뷰 영어 학원의 자랑스러운 데뷰인들을 소개합니다.',
+//     title: '데뷰인 | 데뷰 영어학원',
+//     description: '데뷰 영어학원의 자랑스러운 데뷰인들을 소개합니다.',
 //     images: [
 //       {
 //         url: "/images/og-debutian.png", // 데뷰인 페이지 전용 OG 이미지 (가정)
@@ -94,9 +94,9 @@ const DebutianPage = () => {
     <div className="bg-slate-50">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
             <AnimatedSection>
-                <SectionTitle
+                <SectionTitle as="h1"
                     icon={Medal}
-                    title="데뷰인 (DEBUTIAN)"
+                    title="학생 성장 이야기 · 데뷰인"
                     subtitle="끊임없는 노력으로 뛰어난 성취를 이룬 데뷰의 자랑스러운 학생들을 소개합니다."
                     iconColor="text-yellow-500"
                 />
@@ -207,4 +207,4 @@ const DebutianPage = () => {
   );
 };
 
-export default DebutianPage; 
+export default DebutianPage;

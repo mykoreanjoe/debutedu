@@ -5,18 +5,9 @@ import Link from 'next/link';
 import { Button } from "@/components/ui/button";
 import AnimatedSection from '@/components/AnimatedSection';
 import { ArrowRight, Calendar, MessageSquare } from 'lucide-react';
-import type { Metadata } from 'next';
+import { pageInfo, school } from './siteInfo';
 
-export const metadata: Metadata = {
-  title: '목동데뷰영어 | 같이 완성하는 가장 완성도 높은 영어',
-  description: '목동 대표 영어학원, 데뷰. 학생 중심의 교육 철학과 체계적인 시스템으로 영어 실력의 완성을 넘어, 학생의 미래를 같이 완성합니다. 레벨테스트 예약 및 상담 신청.',
-  openGraph: {
-    title: '목동데뷰영어 | 같이 완성하는 가장 완성도 높은 영어',
-    description: '데뷰에서 당신의 영어 실력과 미래를 완성하세요. 지금 바로 레벨테스트를 예약하고 차이를 경험해보세요.',
-    url: 'https://www.debutedu.com/',
-    images: ["/debutlogo.png"],
-  },
-};
+export const metadata = pageInfo('/');
 
 export default function HomePage() {
   return (
@@ -28,7 +19,7 @@ export default function HomePage() {
             <Link href="/">
               <Image 
                 src="/debutlogo.png" 
-                alt="데뷰 영어 학원 로고" 
+                alt="데뷰 영어학원 로고" 
                 width={200}
                 height={100}
                 className="mx-auto mb-8"
@@ -59,7 +50,7 @@ export default function HomePage() {
                 </a>
               </Button>
               <Button asChild size="lg" className="bg-[#FEE500] hover:bg-[#f2da00] text-gray-800 shadow-lg transition-transform transform hover:scale-105">
-                <a href="http://pf.kakao.com/_pGxkPn/chat" target="_blank" rel="noopener noreferrer">
+                <a href="https://pf.kakao.com/_pGxkPn/chat" target="_blank" rel="noopener noreferrer">
                   <MessageSquare className="mr-2 h-5 w-5" /> 카카오톡 상담
                 </a>
               </Button>
@@ -73,6 +64,7 @@ export default function HomePage() {
         </div>
       </section>
       <HomeGuide />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(school) }} />
     </div>
   );
 }

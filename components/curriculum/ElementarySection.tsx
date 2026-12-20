@@ -131,7 +131,7 @@ const ElementaryRegularCourseDetails = () => (
             </div>
             <div className="text-center pt-12">
                 <Button asChild size="lg" className="bg-[#FEE500] hover:bg-[#f2da00] text-gray-800 shadow-lg transition-transform transform hover:scale-105">
-                    <Link href="http://pf.kakao.com/_pGxkPn/chat" target="_blank" rel="noopener noreferrer">
+                    <Link href="https://pf.kakao.com/_pGxkPn/chat" target="_blank" rel="noopener noreferrer">
                     <Users2 className="mr-2 h-5 w-5" /> 초등 정규 과정 상담
                     </Link>
                 </Button>
@@ -240,7 +240,7 @@ const ElementaryIntensiveCourseDetails = () => (
 
     <div className="text-center pt-8">
       <Button asChild size="lg" className="bg-[#FEE500] hover:bg-[#f2da00] text-gray-800 shadow-lg transition-transform transform hover:scale-105">
-        <Link href="http://pf.kakao.com/_pGxkPn/chat" target="_blank" rel="noopener noreferrer">
+        <Link href="https://pf.kakao.com/_pGxkPn/chat" target="_blank" rel="noopener noreferrer">
           <Users2 className="mr-2 h-5 w-5" /> 초등 인텐시브 과정 상담
         </Link>
       </Button>
@@ -290,4 +290,4 @@ const ElementarySection: React.FC<ElementarySectionProps> = ({ activeTab, setAct
   );
 };
 
-export default ElementarySection; 
+export default ElementarySection;

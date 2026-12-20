@@ -6,21 +6,12 @@ import Footer from "@/components/Footer";
 import PageTransitionWrapper from '@/components/PageTransitionWrapper';
 import FloatingInquiryButton from "@/components/FloatingInquiryButton";
 
+import { origin, brand } from './siteInfo';
+
 export const metadata: Metadata = {
-  metadataBase: new URL('https://www.debutenglish.com'), // 실제 운영 도메인으로 변경해야 합니다.
-  title: {
-    default: '목동데뷰영어',
-    template: '%s | 목동데뷰영어',
-  },
-  description: '가장 완성도 높은 영어, 같이 완성합니다. 목동 대표 영어학원, 데뷰.',
-  openGraph: {
-    title: '목동데뷰영어',
-    description: '가장 완성도 높은 영어, 같이 완성합니다.',
-    images: ['/debutlogo.png'],
-    siteName: '목동데뷰영어',
-    locale: 'ko_KR',
-    type: 'website',
-  },
+  metadataBase: new URL(origin),
+  title: brand,
+  description: '서울 양천구 신정동 데뷰 영어학원의 수업 과정과 학습 관리, 시간표를 안내합니다.',
 };
 
 export default function RootLayout({
@@ -31,7 +22,6 @@ export default function RootLayout({
   return (
     <html lang="ko" suppressHydrationWarning>
       <head>
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta
           name="naver-site-verification"
           content="e9f7c31bafdaa9baf8373b13df3af5c1540dff2c"

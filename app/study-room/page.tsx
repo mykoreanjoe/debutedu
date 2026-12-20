@@ -34,10 +34,10 @@ const StudyRoomPage = () => {
 
   return (
     <div className="bg-slate-50 min-h-screen py-16 md:py-24">
-      <main className="container mx-auto px-4">
-        <SectionTitle
+      <div className="container mx-auto px-4">
+        <SectionTitle as="h1"
           icon={BookHeadphones}
-          title="데뷰 스터디룸"
+          title="재원생 학습관"
           subtitle="데뷰 학생들을 위한 학습 공간입니다. 온라인 학습 지도를 열거나 기존 스터디룸에 입장할 수 있어요."
           iconColor="text-blue-600"
           titleColor="text-blue-800"
@@ -106,9 +106,9 @@ const StudyRoomPage = () => {
             </div>
           )}
         </div>
-      </main>
+      </div>
     </div>
   );
 };
 
-export default StudyRoomPage; 
+export default StudyRoomPage;

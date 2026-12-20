@@ -11,24 +11,9 @@ import { Button } from "@/components/ui/button";
 import AnimatedSection from '@/components/AnimatedSection';
 import SectionTitle from '@/components/SectionTitle';
 import { Building, ExternalLink } from 'lucide-react';
-import type { Metadata } from 'next';
+import { pageInfo } from '../siteInfo';
 
-export const metadata: Metadata = {
-  title: '파트너스 | 데뷰 영어 학원',
-  description: '데뷰 영어와 함께, 같이 완성의 철학을 같이 공유하는 파트너 기관들입니다.',
-  openGraph: {
-    title: '데뷰 영어 학원 파트너스',
-    description: '데뷰 영어와 함께, 같이 완성의 철학을 같이 공유하는 파트너 기관들입니다.',
-    images: [
-      {
-        url: "/images/og-default.png",
-        width: 1200,
-        height: 630,
-        alt: "데뷰 영어 학원 파트너스",
-      },
-    ],
-  },
-};
+export const metadata = pageInfo('/partners');
 
 const partners = [
   {
@@ -149,4 +134,4 @@ export default function PartnersPage() {
       </div>
     </div>
   );
-} 
+}

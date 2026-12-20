@@ -11,7 +11,7 @@ import GoogleCalendarView from '@/components/GoogleCalendarView';
 // import NewsClient from './client';
 
 // export const metadata: Metadata = {
-//     title: 'News & Events | 데뷰 영어 학원',
+//     title: 'News & Events | 데뷰 영어학원',
 //     description: '데뷰 영어의 새로운 소식과 이벤트, 학사일정 정보를 가장 빠르게 만나보세요.',
 // };
 
@@ -25,7 +25,7 @@ const NewsPage = () => {
                 {/* --- 구글 캘린더 --- */}
                 <AnimatedSection>
                   <section id="google-calendar" className="mb-16">
-                    <SectionTitle
+                    <SectionTitle as="h1"
                       icon={CalendarDays}
                       title="데뷰 학사일정"
                       subtitle="데뷰의 월별, 주별 전체 학사일정을 확인하실 수 있습니다."
@@ -43,7 +43,7 @@ const NewsPage = () => {
                 <AnimatedSection>
                     <SectionTitle
                         icon={Rss}
-                        title="News & Events"
+                        title="학원 소식"
                         subtitle="데뷰의 새로운 소식과 이벤트 정보는 공식 블로그에서 가장 빠르게 확인하실 수 있습니다."
                         iconColor="text-orange-500"
                     />

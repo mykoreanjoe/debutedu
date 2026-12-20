@@ -17,7 +17,7 @@ const CommunityPage = () => {
     <div className="bg-slate-50">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
             <AnimatedSection>
-                <SectionTitle
+                <SectionTitle as="h1"
                     icon={Users}
                     title="같이완성 커뮤니티"
                     subtitle="학습 정보 공유, 질문과 답변 등 자유롭게 소통하며 함께 성장하는 공간입니다."
@@ -70,4 +70,4 @@ const CommunityPage = () => {
   );
 };
 
-export default CommunityPage; 
+export default CommunityPage;

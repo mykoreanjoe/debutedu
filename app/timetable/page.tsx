@@ -1,6 +1,6 @@
 import React from 'react';
 import { CalendarDays, Sun, Award, Info, CheckSquare } from 'lucide-react';
-import type { Metadata } from 'next';
+import { pageInfo } from '../siteInfo';
 import SectionTitle from '@/components/SectionTitle';
 import AnimatedSection from '@/components/AnimatedSection';
 import {
@@ -14,10 +14,7 @@ import {
 } from "@/components/ui/table";
 import { Badge } from '@/components/ui/badge';
 
-export const metadata: Metadata = {
-    title: '시간표 | 데뷰 영어 학원',
-    description: '데뷰 영어 학원의 초등부 및 중등부 정규, 인텐시브, 클리닉 시간표를 안내합니다.',
-};
+export const metadata = pageInfo('/timetable');
 
 // 초등부 데이터
 const elementaryRegularMWF = [
@@ -68,7 +65,7 @@ export default function TimetablePage() {
     <div className="bg-slate-50">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20">
         <AnimatedSection>
-            <SectionTitle
+            <SectionTitle as="h1"
                 icon={CalendarDays}
                 title="시간표 안내"
                 subtitle="데뷰 영어의 초등부, 중등부 클래스 시간표를 확인하세요."
@@ -283,4 +280,4 @@ export default function TimetablePage() {
       </div>
     </div>
   );
-} 
+}

@@ -107,7 +107,7 @@ const MiddleSchoolRegularDetails = () => (
 
         <div className="text-center pt-8">
             <Button asChild size="lg" className="bg-[#FEE500] hover:bg-[#f2da00] text-gray-800 shadow-lg">
-                <Link href="http://pf.kakao.com/_pGxkPn/chat" target="_blank" rel="noopener noreferrer">
+                <Link href="https://pf.kakao.com/_pGxkPn/chat" target="_blank" rel="noopener noreferrer">
                     <Users2 className="mr-2 h-5 w-5" /> 중등 정규 과정 상담
                 </Link>
             </Button>
@@ -148,7 +148,7 @@ const MiddleSchoolRecordDetails = () => (
 
         <div className="text-center pt-8">
             <Button asChild size="lg" className="bg-[#FEE500] hover:bg-[#f2da00] text-gray-800 shadow-lg">
-                <Link href="http://pf.kakao.com/_pGxkPn/chat" target="_blank" rel="noopener noreferrer">
+                <Link href="https://pf.kakao.com/_pGxkPn/chat" target="_blank" rel="noopener noreferrer">
                     <Users2 className="mr-2 h-5 w-5" /> 중등 내신 과정 상담
                 </Link>
             </Button>
@@ -198,4 +198,4 @@ const MiddleSchoolSection: React.FC<MiddleSchoolSectionProps> = ({ activeTab, se
   );
 };
 
-export default MiddleSchoolSection; 
+export default MiddleSchoolSection;

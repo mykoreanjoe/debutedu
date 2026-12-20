@@ -46,7 +46,7 @@ export default function StoryPageClient() {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
         
         <AnimatedSection>
-            <SectionTitle
+            <SectionTitle as="h1"
                 icon={BookOpen}
                 title="원장 메시지"
                 subtitle="쉽지 않은 영어 완성의 여정, 데뷰가 '같이'의 가치로 함께합니다."
@@ -141,4 +141,4 @@ export default function StoryPageClient() {
       </div>
     </div>
   );
-} 
+}

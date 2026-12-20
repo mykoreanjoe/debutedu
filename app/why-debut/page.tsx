@@ -3,7 +3,7 @@ import React from 'react';
 import Link from 'next/link';
 import { ExternalLink, UserCheck, BookHeart, FolderArchive, Brain, Users2, FileText, CheckSquare, Sparkles, Edit3, Briefcase } from 'lucide-react';
 import Image from 'next/image';
-import Head from 'next/head';
+import { pageInfo } from '../siteInfo';
 import AnimatedSection from '@/components/AnimatedSection';
 import SectionTitle from '@/components/SectionTitle';
 import EducationalPhilosophySection from '@/components/EducationalPhilosophySection';
@@ -23,7 +23,7 @@ const debutEducationalServices: DebutService[] = [
   },
   {
     title: "스터디북",
-    description: "자기주도 학습 능력 향상을 위한 개인별 학습 기록 및 관리 시스템입니다. 메타인지 학습을 돕습니다.",
+    description: "학생이 오늘 배운 내용과 막힌 부분을 쓰고, 선생님과 다음 목표를 정합니다.",
     icon: BookHeart,
   },
   {
@@ -82,16 +82,16 @@ interface ReviewSystemProps {
 }
 
 const reviewSystemData: ReviewSystemProps = {
-  mainTitle: "데뷰 복습 시스템",
+  mainTitle: "수업 후 복습",
   mainIcon: Sparkles,
-  mainDescription: "체계적인 4단계 복습 시스템으로 학습 효과를 극대화합니다.",
+  mainDescription: "스터디북을 펼쳐 오늘 배운 내용과 다시 확인할 질문을 살펴봅니다.",
   subSections: [
     {
-      title: "4단계 복습과정",
+      title: "무엇을 복습할까요?",
       icon: BookHeart,
       titleColor: "text-emerald-600",
       sectionBgColor: "bg-emerald-50",
-      description: "각 단계별 맞춤 복습 전략을 통해 어휘력 향상, 이해도 증진, 자기주도 학습 능력 배양, 온라인 학습 습관을 형성합니다.",
+      description: "헷갈린 내용은 스터디카드로 옮기고 답을 가린 채 다시 말해 봅니다.",
       steps: [
         { name: "단어", description: "수업 연계 단어 학습과 암기를 통해 기반을 다집니다. 자체 단어장 및 다양한 어휘 활동을 활용합니다.", color: "#34D399", textColor: "#065F46" },
         { name: "수업", description: "핵심 개념 이해와 적용에 중점을 둔 수업에 참여하며, 배운 내용을 명확히 이해합니다.", color: "#6EE7B7", textColor: "#047857" },
@@ -141,7 +141,7 @@ const StudyBookSection = () => {
     { src: "/images/studybook_mission_checklist_sample.jpg", alt: "스터디북 샘플 - 미션 및 과제 관리표" },
     { src: "/images/studybook_sample_nouns_notes.jpg", alt: "스터디북 샘플 - 명사 수업 필기" },
     { src: "/images/studybook_sample_adj_adv_notes.jpg", alt: "스터디북 샘플 - 형용사 및 부사 수업 필기" },
-    { src: "/images/studybook_cover_yellow_parkminji.jpg", alt: "데뷰어학원 스터디북 표지 예시 (박민지 학생)" },
+    { src: "/images/studybook_cover_yellow_parkminji.jpg", alt: "데뷰 영어학원 스터디북 표지 예시 (박민지 학생)" },
   ];
   const naverBlogUrl = "https://blog.naver.com/ourdebut";
 
@@ -283,15 +283,13 @@ const ReviewSection = () => {
   );
 };
 
+export const metadata = pageInfo('/why-debut');
+
 export default function WhyDebutPage() {
   return (
     <div className="min-h-screen bg-slate-50">
-      <Head>
-        <title>왜 데뷰인가? | 데뷰 영어 학원</title>
-        <meta name="description" content="데뷰 영어만의 차별화된 교육 철학과 시스템을 소개합니다. 학생 중심의 맞춤형 교육과 체계적인 관리 시스템으로 영어 실력 향상을 도와드립니다." />
-      </Head>
-
-      <main>
+      <div>
+        <h1 className="sr-only">데뷰 학습 관리 방법과 스공셀테</h1>
         <LearningWheel />
         <EducationalPhilosophySection />
         <EducationalServicesSection />
@@ -299,7 +297,7 @@ export default function WhyDebutPage() {
         <StudyManagerSection />
         <StudyBookSection />
         <ReviewSection />
-      </main>
+      </div>
     </div>
   );
-} 
+}

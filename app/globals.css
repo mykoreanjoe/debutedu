@@ -156,3 +156,10 @@
 .btn-apple-style:active {
   @apply scale-95;
 }
+
+
+html { scroll-padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
+main :where(h1,h2,h3,p) { word-break: keep-all; overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

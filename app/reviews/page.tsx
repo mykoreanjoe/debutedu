@@ -2,27 +2,13 @@ import React from 'react';
 // import Head from 'next/head';
 // import AnimatedSection from '@/components/AnimatedSection';
 import { Star, CheckCircle, Award } from 'lucide-react';
-import type { Metadata } from 'next';
+import { pageInfo } from '../siteInfo';
 import SectionTitle from '@/components/SectionTitle';
 import AnimatedSection from '@/components/AnimatedSection';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 
-export const metadata: Metadata = {
-  title: '데뷰 수강생 리얼 후기 | 데뷰 영어 학원',
-  openGraph: {
-    title: '데뷰 후기 | 데뷰 영어 학원',
-    description: '데뷰 영어 학원 학생 및 학부모님들의 생생한 후기를 확인하세요.',
-    images: [
-      {
-        url: "/images/og-reviews.png", // 데뷰 후기 페이지 전용 OG 이미지 (가정)
-        width: 1200,
-        height: 630,
-        alt: "데뷰 후기 페이지 OG 이미지",
-      },
-    ],
-  },
-};
+export const metadata = pageInfo('/reviews');
 
 const sampleReviews = [
   {
@@ -78,8 +64,8 @@ const ReviewsPage = () => {
             <SectionTitle
                 as="h1"
                 icon={Award}
-                title="수강생 리얼 후기"
-                subtitle="실제 학부모님들이 작성해주신 소중한 후기들을 통해 데뷰의 진가를 확인해보세요."
+                title="학부모 후기"
+                subtitle="학부모님이 직접 들려주시는 수업과 학습 습관의 변화입니다."
                 iconColor="text-blue-600"
             />
         </AnimatedSection>
@@ -159,4 +145,4 @@ const ReviewsPage = () => {
   );
 };
 
-export default ReviewsPage; 
+export default ReviewsPage;

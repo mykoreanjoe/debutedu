@@ -1,65 +1,50 @@
-"use client";
+'use client';
 
 import React, { useEffect, useState } from 'react';
-import Link from 'next/link';
-import { MessageSquare, Calendar, ArrowUpCircle } from 'lucide-react';
+import { ArrowDown, ArrowUp, MessageCircle } from 'lucide-react';
 
-const FloatingInquiryButton = () => {
-  const [isVisible, setIsVisible] = useState(false);
+const arrow = 'grid size-11 place-items-center rounded-full bg-white text-blue-900 shadow-md ring-1 ring-blue-900/10 hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-blue-700 disabled:opacity-55';
 
-  const toggleVisibility = () => {
-    if (window.scrollY > 200) {
-      setIsVisible(true);
-    } else {
-      setIsVisible(false);
-    }
-  };
-
-  const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth'
-    });
-  };
-  
+export default function FloatingInquiryButton() {
+  const [edge, setEdge] = useState({ top: true, bottom: false });
   useEffect(() => {
-    window.addEventListener('scroll', toggleVisibility);
+    function check() {
+      const top = window.scrollY <= 1;
+      const bottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      setEdge(prev => prev.top === top && prev.bottom === bottom ? prev : { top, bottom });
+    }
+    const observer = new ResizeObserver(check);
+    observer.observe(document.body);
+    window.addEventListener('scroll', check, {passive:true});
+    window.addEventListener('resize', check);
+    check();
     return () => {
-      window.removeEventListener('scroll', toggleVisibility);
+      observer.disconnect();
+      window.removeEventListener('scroll', check);
+      window.removeEventListener('resize', check);
     };
   }, []);
 
-  const kakaoTalkUrl = "http://pf.kakao.com/_pGxkPn/chat"; 
-
-  if (!isVisible) {
-    return null;
+  function jump(bottom: boolean) {
+    window.scrollTo({
+      top: bottom ? document.documentElement.scrollHeight : 0,
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+    });
   }
 
   return (
-    <div className="fixed bottom-6 left-6 flex flex-col items-center space-y-3 z-30">
-      {/* 맨 위로 가기 아이콘 */}
-      <button
-        onClick={scrollToTop}
-        className="bg-gray-500 hover:bg-gray-600 text-white p-4 rounded-full shadow-lg transition-all duration-300 flex items-center justify-center"
-        title="맨 위로 가기"
-        aria-label="맨 위로 가기"
-      >
-        <ArrowUpCircle size={28} />
+    <aside aria-label="빠른 이동과 상담" className="fixed z-30 flex items-center gap-2 md:flex-col"
+      style={{right:'max(12px, env(safe-area-inset-right))',bottom:'calc(14px + env(safe-area-inset-bottom))'}}>
+      <button type="button" className={arrow} aria-label="맨 위로" title="맨 위로" disabled={edge.top} onClick={()=>jump(false)}>
+        <ArrowUp size={20} aria-hidden="true"/>
       </button>
-
-      {/* 카카오톡 문의 아이콘 */}
-      <Link
-        href={kakaoTalkUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="bg-yellow-400 hover:bg-yellow-500 text-gray-800 p-4 rounded-full shadow-lg transition-colors duration-300 flex items-center justify-center"
-        title="카카오톡 문의하기"
-        aria-label="카카오톡으로 문의하기"
-      >
-        <MessageSquare size={28} />
-      </Link>
-    </div>
+      <button type="button" className={arrow} aria-label="맨 아래로" title="맨 아래로" disabled={edge.bottom} onClick={()=>jump(true)}>
+        <ArrowDown size={20} aria-hidden="true"/>
+      </button>
+      <a href="https://pf.kakao.com/_pGxkPn/chat" aria-label="카카오톡 상담 새 창" title="카카오톡 상담" target="_blank" rel="noopener noreferrer"
+        className="grid size-12 place-items-center rounded-full bg-[#FEE500] text-[#391B1B] shadow-md hover:bg-[#ffdf00] focus-visible:outline-2 focus-visible:outline-blue-700">
+        <MessageCircle size={24} fill="currentColor" aria-hidden="true"/>
+      </a>
+    </aside>
   );
-};
-
-export default FloatingInquiryButton; 
+}
