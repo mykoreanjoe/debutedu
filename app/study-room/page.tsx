@@ -1,17 +1,14 @@
 "use client";
 
-import React, { useState } from 'react';
-import { BookHeadphones, Compass, Lock, PartyPopper } from 'lucide-react';
+import React, { useState, useEffect, useRef } from 'react';
+import { BookHeadphones, Compass, Layers, Lightbulb, BookOpen } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import SectionTitle from '@/components/SectionTitle';
 
-const STUDY_ROOM_PASSWORD = "debutedu";
+import './explore.css';
 
 const StudyRoomPage = () => {
-  const [password, setPassword] = useState('');
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
-  const [error, setError] = useState('');
   const [entryError, setEntryError] = useState('');
 
   React.useEffect(() => {
@@ -20,25 +17,13 @@ const StudyRoomPage = () => {
     if (status === 'unavailable') setEntryError('지금은 입장 코드를 확인할 수 없어요. 잠시 후 다시 시도해 주세요.');
   }, []);
 
-  const handlePasswordSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    if (password === STUDY_ROOM_PASSWORD) {
-      setIsAuthenticated(true);
-      setError('');
-    } else {
-      setError('비밀번호가 일치하지 않습니다.');
-      setPassword('');
-      setIsAuthenticated(false);
-    }
-  };
-
   return (
     <div className="bg-slate-50 min-h-screen py-16 md:py-24">
       <div className="container mx-auto px-4">
         <SectionTitle as="h1"
           icon={BookHeadphones}
           title="데뷰 학습관"
-          subtitle="재원생은 입장 코드로 학습 지도를 열어요. 기존 스터디룸은 아래 비밀번호로 입장하세요."
+          subtitle="재원생은 입장 코드로 학습 지도를 열어요. 학부모님은 아래에서 코드 없이 체험해 보세요."
           iconColor="text-blue-600"
           titleColor="text-blue-800"
         />
@@ -76,39 +61,52 @@ const StudyRoomPage = () => {
           <p className="mt-3 text-sm text-blue-100">입장 후 학습관 접근 권한이 있는 계정의 로그인이 필요할 수 있어요.</p>
         </section>
 
-        <div className="max-w-md mx-auto">
-          {!isAuthenticated ? (
-            <div className="bg-gradient-to-br from-white to-slate-100 p-8 md:p-10 rounded-2xl shadow-2xl border border-gray-200/80">
-              <div className="text-center mb-6">
-                <Lock className="w-12 h-12 text-blue-500 mx-auto mb-4" />
-                <h2 className="text-2xl font-bold text-gray-800">스터디룸 비밀번호 입력</h2>
-              </div>
-              <form onSubmit={handlePasswordSubmit} className="space-y-6">
-                <Input
-                  type="password"
-                  placeholder="비밀번호를 입력하세요"
-                  value={password}
-                  onChange={(e: React.ChangeEvent<HTMLInputElement>) => setPassword(e.target.value)}
-                  className="text-center text-lg h-12"
-                  aria-label="스터디룸 비밀번호"
-                />
-                {error && <p className="text-red-500 text-sm text-center pt-1">{error}</p>}
-                <Button type="submit" className="w-full bg-blue-600 hover:bg-blue-700 h-12 text-lg">
-                  입장하기
-                </Button>
-              </form>
-            </div>
-          ) : (
-            <div className="bg-gradient-to-br from-white to-blue-50 p-8 md:p-12 rounded-2xl shadow-2xl text-center border border-blue-200/50">
-              <PartyPopper className="w-16 h-16 text-blue-600 mx-auto mb-6" />
-              <h2 className="text-3xl font-bold text-blue-800 mb-4">스터디룸에 오신 것을 환영합니다!</h2>
-              <p className="text-gray-600 text-lg">현재 학습 콘텐츠가 준비 중입니다. 곧 멋진 모습으로 찾아오겠습니다.</p>
-            </div>
-          )}
-        </div>
+        <Explore />
       </div>
     </div>
   );
 };
 
 export default StudyRoomPage;
+
+const names=['보카365','수능배경지식365','ORT365']
+const icons=[Layers,Lightbulb,BookOpen]
+const ids=['voca','knowledge','ort']
+
+const pages=[
+ ['predict','Can you predict the weather?','날씨를 예측할 수 있니?','pre 미리 + dict 말하다 → 예측하다'],
+ ['preview','Watch a preview of the movie.','영화 예고편을 보세요.','pre 미리 + view 보다 → 미리 보기'],
+ ['rewrite','Please rewrite the last line.','마지막 줄을 다시 써 주세요.','re 다시 + write 쓰다 → 다시 쓰다'],
+ ['영화표 한 장','You bought a movie ticket. You cannot get your money back.','영화표를 샀어요. 환불은 안 돼요.','🎟️'],
+ ['영화가 지루하다면?','Halfway through the movie, you feel bored. You could go outside and play.','영화를 반쯤 봤는데 지루해요. 나가서 놀 수도 있어요.','🎬'],
+ ['지금부터의 선택','Your ticket money is gone either way. What should you do next?','어느 쪽을 선택해도 표 값은 돌아오지 않아요. 이제 어떻게 할까요?','⚖️'],
+ ['Pip’s Red Ball','Pip has a red ball.','핍에게 빨간 공이 있어요.',''],
+ ['Oh no!','Oh no! The ball rolls under the bench.','이런! 공이 벤치 밑으로 굴러가요.',''],
+ ['Out it comes!','Pip gets a stick. Out comes the ball!','핍이 막대기를 가져와요. 공이 쏙 나와요!','']
+]
+const tests=[
+ ['다시 읽다를 영어로 만들면?',['preview','reread','predict'],1,'re는 다시, read는 읽다예요. rewrite와 같은 원리예요.'],
+ ['매몰 비용에 끌리지 않는 선택은?',['표 값이 아까우니 끝까지 본다','무조건 밖으로 나간다','남은 시간을 어떻게 쓰면 좋을지 비교한다'],2,'돌려받지 못하는 표 값은 매몰 비용이에요. 선택할 때는 지금부터 얻을 즐거움을 비교해요.'],
+ ['Where did the ball roll?',['Under the bench.','On the bench.','Into a box.'],0,'under는 아래에라는 뜻이에요. 핍은 막대기로 벤치 밑에서 공을 꺼냈어요.']
+] as const
+function Explore(){
+ const [tab,A]=useState(-1),[p,P]=useState(0),[ko,K]=useState(false),[ans,B]=useState(-1)
+ const audio=useRef<HTMLAudioElement>(null)
+ function move(n:number){audio.current?.pause();P(n);K(false);B(-1)}
+ useEffect(()=>{function sync(){A(ids.indexOf(location.hash.slice(1)));move(0)}
+ sync();window.addEventListener('hashchange',sync);return ()=>window.removeEventListener('hashchange',sync)},[])
+ const index=tab*3+p,item=pages[index],test=tests[tab]
+ return <section id="explore" className="trybox"><h2>학부모 체험하기</h2><p>입장 코드 없이 원하는 수업을 선택해 보세요.</p>
+ <div className="trytabs">{names.map((x,i)=>{const Icon=icons[i];return <a id={ids[i]} key={x} href={'#'+ids[i]} aria-current={tab===i?'page':undefined} onClick={()=>{if(tab===i)move(0)}}><Icon size={21}/><b>{x}</b><small>{['어원 학습','개념 읽기','그림책 읽기'][i]}</small></a>})}</div>
+ {tab>=0?<div className="lesson">
+ <div className="tray"><b>{names[tab]} · {tab===2?'데뷰 창작 체험':'미니 체험'}</b><span>{p+1} / 4</span></div>
+ {p<3?<><h2>{item[0]}</h2>
+ {tab===2?<svg viewBox="0 0 360 120" role="img" aria-label={item[2]}><rect width="360" height="120" fill="#dff5ff"/><circle cx="315" cy="24" r="16" fill="#ffd35c"/><path d="M0 76Q100 42 360 72V120H0" fill="#b4de98"/><path d="M213 43H307M213 58H307M220 58V92M300 58V92" stroke="#996143" strokeWidth="9" strokeLinecap="round"/><ellipse cx="80" cy="77" rx="30" ry="24" fill="#ffaf54"/><circle cx="90" cy="48" r="26" fill="#ffbd65"/><ellipse cx="69" cy="45" rx="11" ry="24" fill="#995d39"/><circle cx="99" cy="41" r="3"/><ellipse cx="111" cy="56" rx="13" ry="9" fill="#fff"/><circle cx="121" cy="53" r="5"/>{p===2&&<path d="M102 70L255 92" stroke="#775139" strokeWidth="5"/>}<circle cx={[128,259,171][p]} cy="85" r="13" fill="#e44143"/></svg>:<div className="cue">{item[3]}</div>}
+ <div className="phrase">{item[1]}</div>{ko&&<p>{item[2]}</p>}
+ <audio ref={audio} controls preload="none" aria-label="영어 듣기" src={'https://learn.debutedu.com/try/'+index+'.mp3'}/>
+ <div className="tray"><button disabled={!p} onClick={()=>move(p-1)}>이전</button><button onClick={()=>K(!ko)}>뜻 {ko?'닫기':'보기'}</button><button onClick={()=>move(p+1)}>{p===2?'확인 문제':'다음'} →</button></div></>:<>
+ <h2>{test[0]}</h2>{test[1].map((s,i)=><button key={s} className="choice" disabled={ans===test[2]} onClick={()=>B(i)}>{i+1}. {s}</button>)}
+ <p role="status">{ans===test[2]?'정답! '+test[3]:ans>=0?'다시 생각해 보세요. 다른 답을 골라 보세요.':''}</p>
+ <div className="tray"><button onClick={()=>move(0)}>다시 체험</button><a href="#explore">다른 체험 선택</a></div></>}
+ </div>:null}</section>
+}

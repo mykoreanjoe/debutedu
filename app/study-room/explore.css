@@ -1,0 +1,32 @@
+.trybox{margin:0 0 30px;scroll-margin-top:90px;color:var(--hub-ink);line-height:1.55}
+.trybox h2{font-size:21px;margin:0 0 14px;color:inherit}
+.trytabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.trybox a{color:var(--hub-hover);text-decoration:none;font-weight:700}
+.trytabs a,.lesson{border:1px solid var(--hub-border);border-radius:18px;background:var(--hub-paper);padding:18px}
+.trytabs a{scroll-margin-top:125px;display:grid;gap:6px;align-content:start}
+.trytabs b{color:var(--hub-ink);font-size:17px}
+.trytabs a:hover,.trytabs a[aria-current]{box-shadow:inset 0 0 0 2px var(--hub-hover)}
+.trytabs a[aria-current]{background:color-mix(in srgb,var(--hub-hover) 9%,var(--hub-paper))}
+.lesson{margin-top:14px;padding:clamp(15px,3vw,30px)}
+.lesson{text-align:center}
+.lesson h2{font-size:clamp(23px,3vw,32px);margin-top:18px}
+.lesson svg{display:block;width:min(100%,475px);margin:auto;border-radius:16px}
+.trybox .tray{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;color:var(--hub-muted);font-size:14px}
+.trybox .phrase{font:600 clamp(21px,3vw,28px)/1.4 Georgia,serif;max-width:680px;margin:20px auto}
+.trybox .cue{font-size:19px;color:var(--hub-hover);font-weight:bold}
+.trybox p{color:var(--hub-muted)}
+.trybox audio{width:min(100%,400px);margin:0 auto 18px;display:block}
+.trybox :is(button,input,select){background:var(--hub-bg);color:var(--hub-ink);border:1px solid var(--hub-border);padding:10px 13px;border-radius:12px;font:inherit;min-height:44px}
+.trybox .tray button:last-child,.trybox .choice:hover{background:#12637d;color:white}
+.trybox .choice{width:min(100%,560px);display:block;margin:8px auto;text-align:left}
+.trybox button:disabled{opacity:.55}
+
+.trybox{--hub-ink:#10234a;--hub-hover:#184ac0;--hub-paper:white;--hub-bg:#f4f7ff;--hub-muted:#475569;--hub-border:#d8e2f0;max-width:32rem;margin:0 auto 5rem;text-align:center;word-break:keep-all}
+.trybox h2{font-weight:800;margin-bottom:6px}
+.trytabs{margin-top:18px;gap:8px}
+.trybox .trytabs a{padding:15px 2px;justify-items:center;align-content:center;scroll-margin-top:92px}
+.trytabs b{font-size:clamp(14px,3.4vw,16px);overflow-wrap:anywhere}
+.trytabs small{font-size:14px}
+.trybox button{cursor:pointer}
+.trybox .tray button{padding:9px}
+@media(max-width:420px){.trytabs{grid-template-columns:1fr}.trybox .trytabs a{display:flex;align-items:center;gap:9px;padding:13px}.trytabs small{margin-left:auto}}

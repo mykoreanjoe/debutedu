@@ -57,6 +57,9 @@ export default function Header() {
                 {name}<ChevronRight size={17} className="text-slate-400 lg:hidden" aria-hidden="true"/>
               </Link>
             ))}
+            <a href="https://learn.debutedu.com/books" onClick={close} className={row}>
+              데뷰북스<ChevronRight size={17} className="text-slate-400 lg:hidden" aria-hidden="true"/>
+            </a>
             <a href={booking} target="_blank" rel="noopener noreferrer" onClick={close} className={row+' text-blue-800 lg:bg-blue-50'}>
               레벨테스트 예약 <ArrowUpRight size={16} aria-hidden="true"/>
             </a>
