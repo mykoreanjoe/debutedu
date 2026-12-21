@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { ArrowUpRight, ChevronRight, Menu, X } from 'lucide-react';
 
 const courses = [
-  ['반별 수업 안내', '/curriculum#levels'],
+  ['커리큘럼', '/curriculum#levels'],
   ['데뷰 학습법', '/why-debut#wheel'],
 ];
 const booking = 'https://booking.naver.com/booking/13/bizes/1068331';
