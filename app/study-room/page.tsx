@@ -18,44 +18,57 @@ const StudyRoomPage = () => {
   }, []);
 
   return (
-    <div className="bg-slate-50 min-h-screen py-16 md:py-24">
+    <div className="study-room bg-slate-50 min-h-screen pb-16 pt-4 md:py-24">
       <div className="container mx-auto px-4">
-        <SectionTitle as="h1"
-          icon={BookHeadphones}
-          title="데뷰 학습관"
-          subtitle="재원생은 입장 코드로 학습 지도를 열어요. 학부모님은 아래에서 코드 없이 체험해 보세요."
-          iconColor="text-blue-600"
-          titleColor="text-blue-800"
-        />
+        <style>{`
+          @media (max-width: 767px) {
+            main:has(> .study-room) { padding-top: 0; }
+            main:has(#learning-entry-code:focus) ~ aside.fixed { visibility: hidden; }
+          }
+        `}</style>
+        <h1 className="mb-3 flex items-center justify-center gap-2 text-xl font-bold text-blue-800 md:hidden">
+          <BookHeadphones aria-hidden="true" className="size-6" /> 데뷰 학습관
+        </h1>
+        <div className="hidden md:block">
+          <SectionTitle as="h1"
+            icon={BookHeadphones}
+            title="데뷰 학습관"
+            subtitle="재원생은 입장 코드로 학습 지도를 열어요. 학부모님은 아래에서 코드 없이 체험해 보세요."
+            iconColor="text-blue-600"
+            titleColor="text-blue-800"
+          />
+        </div>
 
-        <section aria-labelledby="learning-map-title" className="mx-auto mb-8 max-w-md overflow-hidden rounded-3xl border border-blue-200 bg-gradient-to-br from-slate-950 via-blue-950 to-indigo-900 p-6 text-center text-white shadow-xl md:p-8">
-          <span aria-hidden="true" className="mx-auto mb-3 flex size-12 items-center justify-center rounded-2xl border border-amber-200/35 bg-amber-200/10 text-amber-200">
+        <section aria-labelledby="learning-map-title" className="mx-auto mb-8 max-w-md overflow-hidden rounded-3xl border border-blue-200 bg-gradient-to-br from-slate-950 via-blue-950 to-indigo-900 p-4 text-center text-white shadow-xl md:p-8">
+          <span aria-hidden="true" className="mx-auto mb-3 hidden md:flex size-12 items-center justify-center rounded-2xl border border-amber-200/35 bg-amber-200/10 text-amber-200">
             <Compass className="size-7" />
           </span>
-          <p className="mb-1 text-sm font-semibold text-amber-200">학습 지도 안내소</p>
-          <h2 id="learning-map-title" className="text-2xl font-bold text-white">온라인 학습 지도</h2>
-          <p className="mt-2 text-base text-blue-100">
+          <p className="hidden md:block mb-1 text-sm font-semibold text-amber-200">학습 지도 안내소</p>
+          <h2 id="learning-map-title" className="text-lg md:text-2xl font-bold text-white">온라인 학습 지도</h2>
+          <p className="hidden md:block mt-2 text-base text-blue-100">
             코드를 입력하고 여우 탐험가와 함께 오늘의 학습을 시작해 보세요.
           </p>
-          <form method="post" action="/study-room/entry" className="mt-5 text-left">
-            <label htmlFor="learning-entry-code" className="block font-semibold text-blue-50">
+          <form method="post" action="/study-room/entry" className="mt-3 grid grid-cols-[minmax(0,1fr)_auto] gap-2 text-left md:mt-5 md:block">
+            <label htmlFor="learning-entry-code" className="col-span-2 block text-sm md:text-base font-semibold text-blue-50">
               데뷰에서 받은 입장 코드
             </label>
             <Input
               id="learning-entry-code"
               name="code"
               type="password"
+              enterKeyHint="go"
               required
               autoComplete="off"
               maxLength={32}
               aria-invalid={Boolean(entryError)}
               aria-describedby={entryError ? 'learning-entry-error' : undefined}
               placeholder="입장 코드를 입력하세요"
-              className="mt-2 h-11 bg-white text-base text-slate-950"
+              className="min-w-0 md:mt-2 h-11 bg-white text-base text-slate-950"
             />
-            {entryError && <p id="learning-entry-error" role="alert" className="mt-2 text-sm text-rose-200">{entryError}</p>}
-            <Button type="submit" className="mt-3 min-h-11 w-full bg-amber-200 text-base font-bold text-slate-950 hover:bg-amber-100">
-              학습 지도 열기
+            {entryError && <p id="learning-entry-error" role="alert" className="col-span-2 row-start-3 md:mt-2 text-sm text-rose-200">{entryError}</p>}
+            <Button type="submit" className="md:mt-3 min-h-11 w-full bg-amber-200 text-base font-bold text-slate-950 hover:bg-amber-100">
+              <span className="md:hidden">입장</span>
+              <span className="hidden md:inline">학습 지도 열기</span>
             </Button>
           </form>
           <p className="mt-3 text-sm text-blue-100">입장 후 학습관 접근 권한이 있는 계정의 로그인이 필요할 수 있어요.</p>
