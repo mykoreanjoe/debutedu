@@ -71,7 +71,7 @@ export default function PartnersPage() {
                 as="h1"
                 icon={Building}
                 title="교육 파트너"
-                subtitle="데뷰 영어학원과 함께하는 기관의 분야와 연락처를 확인하세요."
+                subtitle="데뷰영어학원과 함께하는 기관의 분야와 연락처를 확인하세요."
                 iconColor="text-blue-600"
             />
         </AnimatedSection>

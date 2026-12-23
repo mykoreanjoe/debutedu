@@ -11,7 +11,7 @@ import { origin, brand } from './siteInfo';
 export const metadata: Metadata = {
   metadataBase: new URL(origin),
   title: brand,
-  description: '서울 양천구 신정동 데뷰 영어학원의 수업 과정과 학습 관리, 시간표를 안내합니다.',
+  description: '서울 양천구 신정동 데뷰영어학원의 수업 과정과 학습 관리, 시간표를 안내합니다.',
 };
 
 export default function RootLayout({

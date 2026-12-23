@@ -72,7 +72,7 @@ export default function StoryPageClient() {
                   <Image src="/images/joseph_choi.jpg" alt="Joseph Choi 원장 프로필 사진" fill className="object-cover" />
                 </div>
                 <h3 className="text-2xl font-bold mt-6 text-gray-800">Joseph Choi</h3>
-                <p className="text-indigo-600 font-semibold">데뷰 영어학원 원장</p>
+                <p className="text-indigo-600 font-semibold">데뷰영어학원 원장</p>
               </div>
 
               <div className="lg:w-2/3">

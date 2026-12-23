@@ -11,7 +11,7 @@ import GoogleCalendarView from '@/components/GoogleCalendarView';
 // import NewsClient from './client';
 
 // export const metadata: Metadata = {
-//     title: 'News & Events | 데뷰 영어학원',
+//     title: 'News & Events | 데뷰영어학원',
 //     description: '데뷰 영어의 새로운 소식과 이벤트, 학사일정 정보를 가장 빠르게 만나보세요.',
 // };
 

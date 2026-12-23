@@ -18,7 +18,7 @@ const Footer = () => {
       <div className="container mx-auto px-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
         
         <div>
-          <h3 className="text-xl font-semibold text-white mb-4">데뷰 영어학원</h3>
+          <h3 className="text-xl font-semibold text-white mb-4">데뷰영어학원</h3>
           <p className="text-sm">DEBUT LANGUAGE SCHOOL</p><p className="mt-3 font-bold text-white">{headline}, {promiseLine}</p>
           <p className="text-sm mt-2">{philosophy}</p>
         </div>
@@ -59,7 +59,7 @@ const Footer = () => {
         ))}
       </nav>
       <div className="mt-8 pt-8 border-t border-gray-700 text-center text-sm">
-        <p>&copy; {new Date().getFullYear()} 데뷰 영어학원. All rights reserved.</p>
+        <p>&copy; {new Date().getFullYear()} 데뷰영어학원. All rights reserved.</p>
       </div>
     </footer>
   );

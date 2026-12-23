@@ -25,7 +25,7 @@ const highlightImages = [
   { src: "/images/debut_day/debut_day_highlight_01.jpg", alt: "ChatGPT 스피킹 컨테스트 포스터", caption: "ChatGPT 스피킹 컨테스트" },
   { src: "/images/debut_day/debut_day_highlight_02.jpg", alt: "할로윈 데이 장식", caption: "할로윈 데이 이벤트" },
   { src: "/images/debut_day/debut_day_highlight_03.jpg", alt: "학습 전략 특강", caption: "학습 전략 특강" },
-  { src: "/images/debut_day/debut_day_highlight_04.jpg", alt: "데뷰 영어학원 간식", caption: "즐거운 간식 시간" },
+  { src: "/images/debut_day/debut_day_highlight_04.jpg", alt: "데뷰영어학원 간식", caption: "즐거운 간식 시간" },
   { src: "/images/debut_day/debut_day_highlight_05.jpg", alt: "공부법 특강 후기", caption: "특강 참여 후기" },
   { src: "/images/debut_day/debut_day_highlight_06.jpg", alt: "데뷰데이 환영 보드", caption: "웰컴 데뷰데이!" },
 ];

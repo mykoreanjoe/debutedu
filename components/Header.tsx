@@ -45,7 +45,7 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-40 bg-white border-b border-slate-200">
       <nav ref={nav} className="relative max-w-[1200px] mx-auto flex h-14 md:h-16 items-center justify-between px-3 sm:px-6" aria-label="주 메뉴">
-        <Link href="/" onClick={close} className="flex min-h-11 items-center gap-1.5 text-base font-extrabold tracking-tight text-[#102A43] sm:text-xl"><Image src="/debutlogo.png" alt="" width={40} height={40} priority className="size-9 sm:size-10 object-contain"/>데뷰 영어학원</Link>
+        <Link href="/" onClick={close} className="flex min-h-11 items-center gap-1.5 text-base font-extrabold tracking-tight text-[#102A43] sm:text-xl"><Image src="/debutlogo.png" alt="" width={40} height={40} priority className="size-9 sm:size-10 object-contain"/>데뷰영어학원</Link>
         <div className="flex items-center gap-1 lg:gap-3">
           <Link href="/timetable" onClick={close} className="lg:hidden rounded-lg px-3 py-3 text-sm font-bold text-blue-800 hover:bg-blue-50">시간표</Link>
           <button type="button" ref={toggle} aria-expanded={open} aria-controls="all-menu" aria-label={open?'메뉴 닫기':'메뉴 열기'}
