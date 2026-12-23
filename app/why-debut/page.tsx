@@ -29,7 +29,7 @@ export default function WhyDebutPage() {
         <div className="flex flex-wrap justify-center gap-x-6 font-semibold text-blue-800">
           <Link className="py-3 hover:underline" href="/debutian">학생 성장 이야기 →</Link>
           <Link className="py-3 hover:underline" href="/reviews">학부모 후기 →</Link>
-          <Link className="py-3 hover:underline" href="/curriculum">반별 수업 안내 →</Link>
+          <Link className="py-3 hover:underline" href="/curriculum">커리큘럼 →</Link>
         </div>
       </section>
     </div>

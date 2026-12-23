@@ -163,3 +163,64 @@ main :where(h1,h2,h3,p) { word-break: keep-all; overflow-wrap: anywhere; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+/* Shared academy typography and home layout */
+.debut-home { color:#102a43; background:white; word-break:keep-all }
+.debut-wrap { width:min(calc(100% - 40px), 984px); margin-inline:auto }
+.debut-hero { background:linear-gradient(120deg,#f6f9fd,#eaf2fc); border-bottom:1px solid #dae6f3 }
+.hero-layout,.evidence,.closing { display:grid; align-items:center; gap:32px; padding-block:clamp(40px,5.5vw,80px) }
+.debut-label { color:#214b86; font-size:13px; font-weight:800; letter-spacing:.09em }
+.debut-label:before { content:""; display:inline-block; width:24px; height:3px; margin-right:9px; vertical-align:middle; background:#b98a39 }
+#debut-title { font-size:clamp(24px,8.1vw,46px); font-weight:850; line-height:1.22; letter-spacing:-.052em; margin-block:16px }
+#debut-title span { color:#1e40af }
+.hero-copy { line-height:1.75; color:#354963; font-size:clamp(15px,1.5vw,17px) }
+.debut-actions { display:flex; align-items:center; gap:10px; flex-wrap:wrap }
+.debut-hero .debut-actions { margin-top:24px }
+.debut-primary,.debut-secondary { min-height:48px; display:inline-flex; justify-content:center; align-items:center; gap:7px; font-size:15px; font-weight:750; border-radius:12px; padding:10px 18px }
+.debut-primary { background:#102a43; color:white }
+.debut-primary:hover { background:#1e40af }
+.debut-secondary { background:white; border:1px solid #b6c9de; color:#163961 }
+.debut-secondary:hover,.trial-options a:hover { border-color:#1e40af; background:#f2f7ff }
+.study-desk { background:linear-gradient(135deg,#153b64,#0b2441); padding:clamp(16px,2.6vw,36px); border-radius:22px }
+.study-note { position:relative; border-radius:10px; background:repeating-linear-gradient(transparent 0 31px,#e1e9ef 31px 32px),#fffefa; box-shadow:0 6px 0 #d2dfea,0 14px 25px #06182e44; padding:24px; margin-bottom:5px }
+.study-note:before { content:""; position:absolute; right:16%; top:-8px; width:48px; height:16px; background:#e8bd68cf; transform:rotate(4deg) }
+.note-answer summary { cursor:pointer; min-height:44px; display:flex; align-items:center; gap:8px; font-size:15px; font-weight:750; color:#1e40af }
+.note-answer summary::-webkit-details-marker { display:none }
+.note-answer summary:before { content:"+" }
+.note-answer[open] summary:before { content:"−" }
+.note-answer:not([open]) summary span:last-child,.note-answer[open] summary span:first-child { display:none }
+.note-answer p { line-height:1.7 }
+.note-answer strong { color:#1e40af }
+.evidence { border-top:1px solid #dce5ef }
+.evidence h2,.try-learning h2,.closing h2 { font-size:clamp(23px,2.3vw,30px); line-height:1.35; font-weight:800; letter-spacing:-.04em; margin-top:12px }
+.debut-link { display:inline-flex; min-height:44px; align-items:center; color:#1e40af; font-weight:700; font-size:15px; margin-top:8px }
+.debut-link:hover { text-decoration:underline }
+.parent-story,.try-learning { padding-block:clamp(40px,5vw,64px) }
+.parent-story blockquote { font-size:clamp(20px,2vw,26px); font-weight:700; line-height:1.6; max-width:720px; margin-block:16px; letter-spacing:-.02em }
+.try-learning { background:#eff5fc }
+.trial-options { display:grid; gap:12px; margin-top:24px }
+.trial-options a { background:white; border:1px solid #d2e0ed; border-radius:14px; padding:18px; display:flex; justify-content:space-between; gap:6px; flex-wrap:wrap }
+.trial-options span { font-size:14px; color:#475569 }
+.study-room :is(#explore,#voca,#knowledge,#ort) { scroll-margin-top:84px }
+@media(min-width:768px){
+ .hero-layout { grid-template-columns:1.28fr 1fr }
+ #debut-title { font-size:clamp(34px,4.45vw,50px) }
+ .evidence { grid-template-columns:1fr 1.12fr }
+ .trial-options { grid-template-columns:repeat(3,1fr) }
+ .trial-options a { flex-direction:column }
+ .closing { grid-template-columns:1fr auto }
+}
+@media(max-width:767px){
+ .hero-layout { padding-block:32px; gap:24px }
+ .study-note { padding:16px }
+ .study-note p.mt-5 { margin-top:12px }
+ .debut-actions { gap:8px }
+ .debut-primary,.debut-secondary { padding:10px; font-size:14px; flex:1 0 auto }
+ .closing { gap:12px }
+ .trial-options a { padding:14px }
+}
+@media(max-width:359px){
+ .debut-wrap { width:calc(100% - 32px) }
+ .debut-actions svg { display:none }
+ .debut-actions a { padding-inline:6px }
+}

@@ -1,4 +1,4 @@
-import { philosophy } from './brand';
+import { philosophy, headline, promiseLine } from './brand';
 import Link from 'next/link';
 import { Phone, MapPin, Edit3, Users, MessageSquare, ShoppingCart } from 'lucide-react'; // 아이콘 추가
 
@@ -14,12 +14,12 @@ const Footer = () => {
   };
 
   return (
-    <footer className="bg-gray-800 text-gray-300 pt-12 pb-24 md:pb-12">
+    <footer className="bg-[#102A43] text-gray-300 pt-12 pb-24 md:pb-12">
       <div className="container mx-auto px-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
         
         <div>
           <h3 className="text-xl font-semibold text-white mb-4">데뷰 영어학원</h3>
-          <p className="text-sm">DEBUT LANGUAGE SCHOOL</p>
+          <p className="text-sm">DEBUT LANGUAGE SCHOOL</p><p className="mt-3 font-bold text-white">{headline}, {promiseLine}</p>
           <p className="text-sm mt-2">{philosophy}</p>
         </div>
 

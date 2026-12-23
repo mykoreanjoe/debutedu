@@ -51,11 +51,11 @@ const naverBlogUrl = "https://blog.naver.com/ourdebut";
 export default function DebutDayPage() {
   return (
     <div className="bg-slate-50">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-14">
         <SectionTitle
           as="h1"
           icon={CalendarDays}
-          title="DEBUT DAY"
+          title="데뷰데이"
           subtitle="정규 수업 외에, 학생들의 시기에 맞춘 특별한 행사들로 함께하는 하루를 채워나갑니다."
           iconColor="text-amber-600"
           titleColor="text-gray-800"
@@ -92,7 +92,7 @@ export default function DebutDayPage() {
               ))}
             </div>
             <div className="mt-12 text-center">
-              <Button asChild size="lg" className="bg-[#03C75A] text-white hover:bg-[#03C75A]/90 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-300">
+              <Button asChild size="lg" className="bg-[#102A43] text-white hover:bg-[#102A43]/90 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-300">
                 <Link href={naverBlogUrl} target="_blank" rel="noopener noreferrer">
                   <ExternalLink className="w-5 h-5 mr-2" />
                   더 많은 데뷰데이 이야기 (네이버 블로그)

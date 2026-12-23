@@ -18,28 +18,28 @@ const StudyRoomPage = () => {
   }, []);
 
   return (
-    <div className="study-room bg-slate-50 min-h-screen pb-16 pt-4 md:py-24">
+    <div className="study-room bg-slate-50 min-h-screen pb-16 pt-4 md:py-10">
       <div className="container mx-auto px-4">
         <style>{`
           @media (max-width: 767px) {
-            main:has(> .study-room) { padding-top: 0; }
+
             main:has(#learning-entry-code:focus) ~ aside.fixed { visibility: hidden; }
           }
         `}</style>
         <h1 className="mb-3 flex items-center justify-center gap-2 text-xl font-bold text-blue-800 md:hidden">
-          <BookHeadphones aria-hidden="true" className="size-6" /> 데뷰 학습관
+          <BookHeadphones aria-hidden="true" className="size-6" /> 데뷰 온라인 학습관
         </h1>
         <div className="hidden md:block">
           <SectionTitle as="h1"
             icon={BookHeadphones}
-            title="데뷰 학습관"
+            title="데뷰 온라인 학습관"
             subtitle="재원생은 입장 코드로 학습 지도를 열어요. 학부모님은 아래에서 코드 없이 체험해 보세요."
             iconColor="text-blue-600"
             titleColor="text-blue-800"
           />
         </div>
 
-        <section aria-labelledby="learning-map-title" className="mx-auto mb-8 max-w-md overflow-hidden rounded-3xl border border-blue-200 bg-gradient-to-br from-slate-950 via-blue-950 to-indigo-900 p-4 text-center text-white shadow-xl md:p-8">
+        <section aria-labelledby="learning-map-title" className="mx-auto mb-8 max-w-md overflow-hidden rounded-3xl border border-blue-200 bg-gradient-to-br from-slate-950 via-blue-950 to-indigo-900 p-4 text-center text-white shadow-xl md:p-6">
           <span aria-hidden="true" className="mx-auto mb-3 hidden md:flex size-12 items-center justify-center rounded-2xl border border-amber-200/35 bg-amber-200/10 text-amber-200">
             <Compass className="size-7" />
           </span>

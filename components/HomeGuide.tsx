@@ -1,3 +1,5 @@
+import Image from 'next/image';
+import { booking } from './brand';
 import { courseColors } from './brand';
 import PressLink from './PressLink';
 import { completionStudy } from '@/components/completionStudy';
@@ -51,7 +53,21 @@ export default function HomeGuide() {
             ))}
           </ol>
         </div>
-        <PressLink />
+      </section>
+      <section className="debut-wrap evidence" aria-labelledby="study-proof">
+        <div>
+          <p className="debut-label">스터디북과 스터디카드</p>
+          <h2 id="study-proof">다시 연습할 문장을 남깁니다.</h2>
+          <p className="mt-3 leading-7 text-slate-700">스터디북에 오늘 헷갈린 내용을 적고, 카드 뒷면을 가린 채 설명해 봅니다. 아직 막히면 △를 표시하고 다음 수업에서 선생님과 확인합니다.</p>
+          <a className="debut-link" href="/debutian">한 학생의 학습 과정 예시 보기 →</a>
+        </div>
+        <div className="grid grid-cols-2 gap-3">
+          {[['mission_checklist_sample','학습 계획표'],['sample_nouns_notes','명사 학습 기록']].map(([file,label])=>(
+            <figure key={file}><a href={'/images/studybook_'+file+'.jpg'} target="_blank" rel="noopener noreferrer" aria-label={label+' 크게 보기 (새 창)'}>
+              <Image src={'/images/studybook_'+file+'.jpg'} alt={label} width={420} height={320} sizes="(max-width: 767px) 43vw, 240px" className="w-full h-40 md:h-52 object-contain rounded-xl border border-slate-200 bg-slate-50"/>
+              <figcaption className="py-2 text-center text-sm font-bold text-blue-800">{label} ↗</figcaption></a></figure>
+          ))}
+        </div>
       </section>
       <section id="reading" aria-labelledby="course-title" className="scroll-mt-16 border-t border-slate-100 bg-slate-50">
         <div className="mx-auto max-w-5xl px-5 py-10 md:py-14">
@@ -81,7 +97,34 @@ export default function HomeGuide() {
               <a className="py-3 hover:underline" href="https://blog.naver.com/ourdebut" target="_blank" rel="noopener">전체 글 보기 ↗</a>
             </div>
           </details>
+          <a className="debut-link" href="/timetable#high">고등 과정 시간표 보기 →</a>
         </div>
+      </section>
+      <section className="debut-wrap parent-story" aria-labelledby="voices">
+        <h2 id="voices" className="debut-label">학부모 후기</h2>
+        <blockquote>“아이 개별의 특성도 파악하고 계셨고 거기에 맞춰 세심하게 이해시키면서 진행되는것도 좋았습니다.”</blockquote>
+        <p className="text-sm text-slate-600">2024. 3. 29. 학부모 후기 중에서</p>
+        <div className="flex flex-wrap gap-x-6"><a className="debut-link" href="/reviews">학부모 후기 더 보기 →</a><a className="debut-link" href="/debutian">학생 성장 이야기 →</a></div>
+        <PressLink />
+      </section>
+      <section className="try-learning" aria-labelledby="try-title">
+        <div className="debut-wrap">
+          <p className="debut-label">데뷰 온라인 학습관</p>
+          <h2 id="try-title">우리 아이가 공부할 방법을 직접 체험해 보세요.</h2>
+          <p className="mt-3 text-slate-600">학부모님은 입장 코드 없이 체험할 수 있습니다.</p>
+          <div className="trial-options">
+            {[['voca','보카365','어원으로 단어 익히기'],['knowledge','수능배경지식365','개념 읽기'],['ort','ORT365','그림책 읽기']].map(([id,name,desc])=>
+              <a key={id} href={'/study-room#'+id}><strong>{name} ↗</strong><span>{desc}</span></a>)}
+          </div>
+          <a className="debut-link" href="/study-room">재원생 학습관 입장 →</a>
+        </div>
+      </section>
+      <section className="debut-wrap closing" aria-labelledby="visit-title">
+        <div><p className="debut-label">최고의 나를 완성하자</p>
+          <h2 id="visit-title">우리 아이에게 맞는 반을 찾아보세요.</h2>
+          <a className="debut-link" href="https://pf.kakao.com/_pGxkPn/chat" target="_blank" rel="noopener noreferrer">카카오톡으로 상담하기 ↗</a>
+        </div>
+        <div className="debut-actions"><a className="debut-secondary" href="/timetable">시간표 보기</a><a className="debut-primary" href={booking} target="_blank" rel="noopener noreferrer">레벨테스트 예약 ↗</a></div>
       </section>
     </div>
   );

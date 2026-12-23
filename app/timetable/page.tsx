@@ -26,7 +26,7 @@ export default function TimetablePage() {
   return (
     <div className="mx-auto max-w-5xl break-keep px-4 py-10 text-slate-900">
       <h1 className="text-center text-3xl font-extrabold">반별 수업 시간표</h1>
-      <p className="mt-4 text-center leading-7">표에는 정규 수업 시간이 표시됩니다. 수업이 끝나면 <a className="font-bold text-blue-800 underline" href="#completion">완성학습 30분~1시간</a> 후 하원합니다.</p>
+      <p className="mt-4 text-center leading-7">표는 정규 수업 기준입니다. 하원 전 <a className="font-bold text-blue-800 underline" href="#completion">완성학습 30분~1시간</a>을 고려해 주세요.</p>
       <nav aria-label="과정별 시간표" className="my-6 flex flex-wrap justify-center gap-2">
         {groups.map(g=><a key={g.id} href={'#'+g.id} className={'rounded-full border px-3 py-3 text-sm font-bold '+g.color}>{g.title}</a>)}
       </nav>
@@ -46,11 +46,11 @@ export default function TimetablePage() {
           </section>
         ))}
       </div>
-      <p className="mt-4 text-sm leading-6 text-slate-600">시작 시각만 표시된 반은 <a className="font-semibold text-blue-800 underline" href="https://pf.kakao.com/_pGxkPn/chat" target="_blank" rel="noopener noreferrer">카카오톡 상담</a>에서 종료 시각을 확인하실 수 있습니다.</p>
+      <p className="mt-4 text-sm leading-6 text-slate-600">시작 시각만 표시된 반의 종료 시각과 고등부의 정확한 하원 시각은 <a className="font-semibold text-blue-800 underline" href="https://pf.kakao.com/_pGxkPn/chat" target="_blank" rel="noopener noreferrer">카카오톡 상담</a>에서 확인해 주세요.</p>
       <section id="completion" className="my-6 scroll-mt-20 rounded-2xl bg-blue-50 p-5 md:p-7">
         <h2 className="text-xl font-bold text-blue-800">완성학습과 하원</h2>
         <p className="mt-3 leading-7">{completionStudy}</p>
-        <p className="mt-3 text-sm text-blue-900">예를 들어 17:45에 수업이 끝나면 18:15~18:45에 하원합니다.</p>
+        <p className="mt-3 text-sm text-blue-900">예를 들어 초등반 수업이 17:45에 끝나면 18:15~18:45에 하원합니다.</p>
       </section>
       <details className="rounded-2xl border p-5">
         <summary className="cursor-pointer font-bold">수요 클리닉 · 초등 및 중등</summary>

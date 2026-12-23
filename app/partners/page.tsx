@@ -65,13 +65,13 @@ const partners = [
 export default function PartnersPage() {
   return (
     <div className="bg-slate-50">
-      <div className="container mx-auto px-4 py-16 md:px-6 md:py-24">
+      <div className="container mx-auto px-4 py-10 md:px-6 md:py-14">
         <AnimatedSection>
             <SectionTitle
                 as="h1"
                 icon={Building}
-                title="PARTNERS"
-                subtitle="데뷰 영어는 최고의 파트너들과 함께 학생들의 성공적인 미래를 만들어갑니다."
+                title="교육 파트너"
+                subtitle="데뷰 영어학원과 함께하는 기관의 분야와 연락처를 확인하세요."
                 iconColor="text-blue-600"
             />
         </AnimatedSection>
@@ -100,7 +100,7 @@ export default function PartnersPage() {
                     {partner.websiteUrl && (
                       <Button 
                         asChild 
-                        className={`w-full ${partner.isNaverPlace ? 'bg-[#03C75A] text-white hover:bg-[#03C75A]/90' : ''}`}
+                        className={`w-full ${partner.isNaverPlace ? 'bg-[#102A43] text-white hover:bg-[#102A43]/90' : ''}`}
                         variant={partner.isNaverPlace ? 'default' : 'outline'}
                       >
                         <Link href={partner.websiteUrl} target="_blank" rel="noopener noreferrer">
@@ -109,7 +109,7 @@ export default function PartnersPage() {
                       </Button>
                     )}
                     {partner.secondaryWebsiteUrl && (
-                       <Button asChild variant="default" className="w-full bg-[#03C75A] text-white hover:bg-[#03C75A]/90">
+                       <Button asChild variant="default" className="w-full bg-[#102A43] text-white hover:bg-[#102A43]/90">
                         <Link href={partner.secondaryWebsiteUrl} target="_blank" rel="noopener noreferrer">
                           네이버 플레이스 <ExternalLink size={16} className="ml-2" />
                         </Link>

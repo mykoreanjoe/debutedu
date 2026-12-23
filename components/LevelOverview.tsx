@@ -36,7 +36,7 @@ export default function LevelOverview({onSelect}: {onSelect: (index: number) => 
     <section id="levels" aria-labelledby="levels-title" className="scroll-mt-20 bg-white px-4 py-12 text-slate-800">
       <div className="mx-auto max-w-6xl break-keep">
         <h2 id="levels-title" className="text-center text-2xl font-bold md:text-3xl">과정별 레벨 한눈에 보기</h2>
-        <p className="mt-3 text-center leading-7 text-slate-600">같은 줄에서 이어지는 단계를 비교하세요. 반 배정은 현재 실력과 학습 습관을 함께 살펴 결정합니다.</p>
+        <p className="mt-3 text-center leading-7 text-slate-600">과정별로 레벨과 학습 목표를 비교하세요. 반 배정은 현재 실력과 학습 습관을 함께 살펴 결정합니다.</p>
         <nav aria-label="과정 바로가기" className="mt-5 flex flex-wrap justify-center gap-2 lg:hidden">
           {courses.map((c,i)=><a key={c.title} href={'#course-'+i} className={'rounded-full border px-3 py-3 text-sm font-semibold '+c.accent}>{c.title}</a>)}
         </nav>
@@ -76,7 +76,7 @@ export default function LevelOverview({onSelect}: {onSelect: (index: number) => 
           ))}
         </div>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
-          <a className="rounded-lg bg-blue-800 px-5 py-3 font-bold text-white" href="/timetable">수업 시간표 보기</a>
+          <a className="rounded-lg bg-blue-800 px-5 py-3 font-bold text-white" href="/timetable">수업 시간표 보기</a><a className="rounded-lg border border-indigo-200 px-5 py-3 font-bold text-indigo-800" href="/timetable#high">고등 과정 시간표</a>
         </div>
       </div>
     </section>

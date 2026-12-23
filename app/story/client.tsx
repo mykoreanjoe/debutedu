@@ -10,7 +10,7 @@ import AnimatedSection from '@/components/AnimatedSection';
 const learningHabits = [
   { icon: Target, title: '모르고 넘어가지 않는다', description: '막힌 문장을 찾아 스터디북에 질문으로 남깁니다.' },
   { icon: TrendingUp, title: '대충 하지 않는다', description: '답을 가리고 직접 말하거나 쓰며 다시 확인합니다.' },
-  { icon: GraduationCap, title: '최고의 나를 완성한다', description: '혼자 해낸 일을 기록하고 다음에 도전할 목표를 세웁니다.' },
+  { icon: GraduationCap, title: '최고의 나를 완성하자', description: '혼자 해낸 일을 기록하고 다음에 도전할 목표를 세웁니다.' },
 ];
 
 const directorExperience = [
@@ -44,12 +44,12 @@ const debutValues = [
 export default function StoryPageClient() {
   return (
     <div className="bg-slate-50">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-14">
         
         <AnimatedSection>
             <SectionTitle as="h1"
                 icon={BookOpen}
-                title="원장 메시지"
+                title="원장 인사말"
                 subtitle="쉽지 않은 영어 완성의 여정, 데뷰가 '같이'의 가치로 함께합니다."
                 iconColor="text-indigo-600"
             />
@@ -72,7 +72,7 @@ export default function StoryPageClient() {
                   <Image src="/images/joseph_choi.jpg" alt="Joseph Choi 원장 프로필 사진" fill className="object-cover" />
                 </div>
                 <h3 className="text-2xl font-bold mt-6 text-gray-800">Joseph Choi</h3>
-                <p className="text-indigo-600 font-semibold">데뷰 영어 원장</p>
+                <p className="text-indigo-600 font-semibold">데뷰 영어학원 원장</p>
               </div>
 
               <div className="lg:w-2/3">

@@ -7,3 +7,7 @@ export const courseColors = {
   high: 'bg-indigo-50 text-indigo-700 border-indigo-200',
   achievement: 'bg-amber-50 text-amber-800 border-amber-200',
 };
+
+export const headline = '가장 완성도 높은 영어';
+export const promiseLine = '같이 완성합니다.';
+export const booking = 'https://booking.naver.com/booking/13/bizes/1068331';

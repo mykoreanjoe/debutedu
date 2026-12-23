@@ -59,7 +59,7 @@ const surveyItems = [
 const ReviewsPage = () => {
   return (
     <div className="bg-slate-50">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-14">
         <AnimatedSection>
             <SectionTitle
                 as="h1"
@@ -130,7 +130,7 @@ const ReviewsPage = () => {
                   </ul>
                 </div>
                 <div className="mt-8">
-                    <Button asChild className="w-full text-lg py-6 bg-[#03C75A] hover:bg-[#03B352] text-white" size="lg">
+                    <Button asChild className="w-full text-lg py-6 bg-[#102A43] hover:bg-blue-800 text-white" size="lg">
                         <Link href="https://booking.naver.com/booking/13/bizes/1068331" target="_blank" rel="noopener noreferrer">
                             레벨테스트 예약
                         </Link>

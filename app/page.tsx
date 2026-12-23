@@ -1,66 +1,38 @@
-import HomeGuide from '@/components/HomeGuide';
-import React from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
-import { Button } from "@/components/ui/button";
-import AnimatedSection from '@/components/AnimatedSection';
-import { ArrowRight, Calendar, MessageSquare } from 'lucide-react';
+import { ArrowRight, CalendarDays } from 'lucide-react';
+import HomeGuide from '@/components/HomeGuide';
 import { pageInfo, school } from './siteInfo';
+import { booking, headline, promiseLine } from '@/components/brand';
 
 export const metadata = pageInfo('/');
 
 export default function HomePage() {
   return (
-    <div className="bg-slate-50">
-      {/* Hero Section */}
-      <section className="py-24 md:py-32 bg-gradient-to-br from-white via-blue-50 to-indigo-100">
-        <div className="container mx-auto px-4 text-center">
-          <AnimatedSection>
-            <Link href="/">
-              <Image 
-                src="/debutlogo.png" 
-                alt="데뷰 영어학원 로고" 
-                width={200}
-                height={100}
-                className="mx-auto mb-8"
-                priority
-              />
-            </Link>
-          </AnimatedSection>
-
-          <AnimatedSection delay={0.1}>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-blue-800 tracking-tight">
-              가장 완성도 높은 영어,
-              <br />
-              <span className="text-indigo-600">같이 완성합니다.</span>
-            </h1>
-          </AnimatedSection>
-          
-          <AnimatedSection delay={0.2}>
-            <p className="mt-6 text-md md:text-lg text-gray-700 max-w-2xl mx-auto">
-              신목초, 목동초, 목일중, 목동중 학생들을 중심으로 관리하고 있습니다.
-            </p>
-          </AnimatedSection>
-
-          <AnimatedSection delay={0.3}>
-            <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-              <Button asChild size="lg" className="bg-[#03C75A] hover:bg-[#03B352] text-white shadow-lg transition-transform transform hover:scale-105">
-                <a href="https://booking.naver.com/booking/13/bizes/1068331" target="_blank" rel="noopener noreferrer">
-                  <Calendar className="mr-2 h-5 w-5" /> 레벨테스트 예약
-                </a>
-              </Button>
-              <Button asChild size="lg" className="bg-[#FEE500] hover:bg-[#f2da00] text-gray-800 shadow-lg transition-transform transform hover:scale-105">
-                <a href="https://pf.kakao.com/_pGxkPn/chat" target="_blank" rel="noopener noreferrer">
-                  <MessageSquare className="mr-2 h-5 w-5" /> 카카오톡 상담
-                </a>
-              </Button>
-              <Button asChild size="lg" variant="ghost" className="transition-colors">
-                <Link href="/why-debut">
-                  데뷰 학습법 <ArrowRight className="ml-2 h-5 w-5" />
-                </Link>
-              </Button>
+    <div className="debut-home">
+      <section className="debut-hero" aria-labelledby="debut-title">
+        <div className="debut-wrap hero-layout">
+          <div>
+            <p className="debut-label">DEBUT LANGUAGE SCHOOL</p>
+            <h1 id="debut-title">{headline},<br/><span>{promiseLine}</span></h1>
+            <p className="hero-copy">수업에서 이해한 문장을 완성학습에서 직접 써 보고,<br className="hidden sm:block"/> 스공셀테로 혼자 말할 수 있는지 확인합니다.</p>
+            <div className="debut-actions">
+              <a className="debut-primary" href={booking} target="_blank" rel="noopener noreferrer"><CalendarDays size={18}/>레벨테스트 예약</a>
+              <Link className="debut-secondary" href="/why-debut#wheel">데뷰 학습법<ArrowRight size={16}/></Link>
             </div>
-          </AnimatedSection>
+            <p className="mt-5 text-sm text-slate-600">목동 · 신정동　신목초 · 목동초 · 목일중 · 목동중</p>
+          </div>
+          <div className="study-desk">
+            <div className="study-note">
+              <div className="flex items-center justify-between gap-2 text-xs font-bold tracking-wider text-blue-900"><span>DEBUT　/　스터디카드</span><span>01</span></div>
+              <p className="mt-5 text-sm text-slate-600">영어로 먼저 말해 보세요.</p>
+              <p className="my-2 text-xl font-bold">그녀는 이곳에 3년째 살고 있어요.</p>
+              <details className="note-answer">
+                <summary><span>정답 확인</span><span>정답 가리기</span></summary>
+                <p lang="en">She has lived here <strong>for three years.</strong></p>
+                <p className="text-sm">기간 앞에는 <b>for</b>를 써요.</p>
+              </details>
+            </div>
+          </div>
         </div>
       </section>
       <HomeGuide />

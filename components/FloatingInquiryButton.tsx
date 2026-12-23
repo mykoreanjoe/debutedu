@@ -35,10 +35,10 @@ export default function FloatingInquiryButton() {
   return (
     <aside aria-label="빠른 이동과 상담" className="fixed z-30 flex items-center gap-2 md:flex-col"
       style={{right:'max(12px, env(safe-area-inset-right))',bottom:'calc(14px + env(safe-area-inset-bottom))'}}>
-      <button type="button" className={arrow} aria-label="맨 위로" title="맨 위로" disabled={edge.top} onClick={()=>jump(false)}>
+      <button type="button" className={arrow+(edge.top?' hidden!':'')} aria-label="맨 위로" title="맨 위로" disabled={edge.top} onClick={()=>jump(false)}>
         <ArrowUp size={20} aria-hidden="true"/>
       </button>
-      <button type="button" className={arrow} aria-label="맨 아래로" title="맨 아래로" disabled={edge.bottom} onClick={()=>jump(true)}>
+      <button type="button" className={arrow+' hidden! md:grid!'} aria-label="맨 아래로" title="맨 아래로" disabled={edge.bottom} onClick={()=>jump(true)}>
         <ArrowDown size={20} aria-hidden="true"/>
       </button>
       <a href="https://pf.kakao.com/_pGxkPn/chat" aria-label="카카오톡 상담 새 창" title="카카오톡 상담" target="_blank" rel="noopener noreferrer"

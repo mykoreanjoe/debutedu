@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 export const origin = 'https://www.debutedu.com';
 export const brand = '목동데뷰영어';
 const pages = {
-  '/': ['목동 초등·중등 영어학원', '서울 양천구 신정동 데뷰 영어학원에서 수업과 완성학습, 스공셀테를 통해 혼자 공부하는 힘을 기릅니다. 초등·인텐시브·중등 과정과 시간표를 확인하세요.'],
+  '/': ['목동·신정동 영어학원 데뷰 | 가장 완성도 높은 영어', '서울 양천구 신정동 데뷰 영어학원은 수업 후 완성학습과 셀프테스트로 배운 문장을 직접 쓰고 말하도록 지도합니다. 초등·중등·고등 과정과 시간표를 확인하고 레벨테스트를 예약하세요.'],
   '/curriculum': ['초등·인텐시브·중등 영어 과정과 레벨', '초등 영어부터 중등 내신까지 과정별 레벨과 교재, 수업 방법을 비교하고 우리 아이에게 맞는 반을 찾아보세요.'],
   '/why-debut': ['데뷰 학습법과 스공셀테', '한 문장으로 수업, 완성학습, 스공셀테를 체험하고 스터디북과 스터디카드로 복습하는 방법을 확인하세요.'],
   '/timetable': ['초등·중등·고등 수업 시간표와 완성학습', '초등 정규반, 초등 인텐시브, 중등과 고등 과정의 수업 요일과 시간, 수요 클리닉과 완성학습 시간을 안내합니다.'],
@@ -13,7 +13,7 @@ const pages = {
   '/news': ['학사일정과 학원 소식', '데뷰 영어학원의 월별·주별 학사일정을 확인하고 공식 네이버 블로그에서 새 소식을 만나 보세요.'],
   '/debut-day': ['데뷰데이 행사와 멘토링', '영어 말하기와 글쓰기 대회, 학부모 강연과 진로 멘토링 등 데뷰데이 프로그램을 소개합니다.'],
   '/partners': ['교육 파트너 소개', '데뷰 영어학원과 함께하는 교육 기관의 수업 분야와 위치, 연락처를 확인하세요.'],
-  '/study-room': ['데뷰 학습관 · 학습 지도와 학부모 체험', '재원생은 학습 지도를 열고, 학부모님은 보카365, 수능배경지식365, ORT365를 체험할 수 있습니다.'],
+  '/study-room': ['데뷰 온라인 학습관 · 학습 지도와 학부모 체험', '재원생은 학습 지도를 열고, 학부모님은 보카365, 수능배경지식365, ORT365를 체험할 수 있습니다.'],
   '/community': ['같이완성 커뮤니티', '데뷰 학생을 위한 학습 정보 공유와 질문 공간입니다.'],
 } as const;
 
@@ -21,7 +21,7 @@ export const publicPaths = Object.keys(pages).filter(path => !['/community','/st
 
 export function pageInfo(path: keyof typeof pages): Metadata {
   const [label,description] = pages[path];
-  const title = label + ' | ' + brand;
+  const title = path === '/' ? label : label + ' | ' + brand;
   const url = origin + path;
   return {
     title: { absolute:title }, description,
@@ -35,7 +35,7 @@ export function pageInfo(path: keyof typeof pages): Metadata {
 export const school = {
   '@context':'https://schema.org', '@type':'EducationalOrganization',
   '@id':origin+'/#school', name:'데뷰 영어학원', alternateName:[brand,'DEBUT LANGUAGE SCHOOL'],
-  url:origin+'/', logo:origin+'/debutlogo.png', telephone:'+82-2-6952-1131',
+  description:pages['/'][1], url:origin+'/', logo:origin+'/debutlogo.png', telephone:'+82-2-6952-1131',
   address:{'@type':'PostalAddress',addressCountry:'KR',addressRegion:'서울특별시',addressLocality:'양천구',streetAddress:'신목로 38 202호'},
   sameAs:['https://blog.naver.com/ourdebut'],
 };

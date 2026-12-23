@@ -21,9 +21,9 @@ const SectionTitle: React.FC<SectionTitleProps> = ({
   as: HeadingTag = 'h2' 
 }) => (
   <AnimatedSection>
-    <div className="text-center mb-10 md:mb-16">
-      {Icon && <Icon className={`w-14 h-14 mx-auto mb-4 ${iconColor}`} />}
-      <HeadingTag className={`text-3xl md:text-4xl font-extrabold mb-3 ${titleColor}`}>{title}</HeadingTag>
+    <div className="text-center mb-8 md:mb-10">
+      {Icon && <Icon className={`size-10 mx-auto mb-3 ${HeadingTag==='h1'?'text-blue-800':iconColor}`} />}
+      <HeadingTag className={`text-[1.75rem] md:text-4xl tracking-tight font-extrabold mb-3 ${HeadingTag==='h1'?'text-[#102A43]':titleColor}`}>{title}</HeadingTag>
       <p className={`md:text-lg max-w-3xl mx-auto ${subtitleColor}`}>{subtitle}</p>
     </div>
   </AnimatedSection>

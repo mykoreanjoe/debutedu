@@ -21,7 +21,7 @@ export default function PageTransitionWrapper({ children }: PageTransitionWrappe
   return (
     <main
       key={pathname}
-      className={`flex-grow pt-16 ${isAnimating ? 'page-transition-enter-active' : ''}`}
+      className={`flex-grow ${isAnimating ? 'page-transition-enter-active' : ''}`}
     >
       {children}
     </main>
