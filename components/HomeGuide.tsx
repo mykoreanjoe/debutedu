@@ -104,8 +104,8 @@ export default function HomeGuide() {
       </section>
       <section className="debut-wrap parent-story" aria-labelledby="voices">
         <h2 id="voices" className="debut-label">학부모 후기</h2>
-        <blockquote>“아이 개별의 특성도 파악하고 계셨고 거기에 맞춰 세심하게 이해시키면서 진행되는것도 좋았습니다.”</blockquote>
-        <p className="text-sm text-slate-600">2024. 3. 29. 학부모 후기 중에서</p>
+        <blockquote>“숙제도 남아서 하고오니 잔소리 안 해도 되고 좋아요 ㅎㅎ”</blockquote>
+        <p className="text-sm text-slate-600"><a href="https://m.place.naver.com/place/1531784280/review/visitor?reviewSort=recent" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">네이버 영수증 인증 후기 중에서 · 2026. 7. 31. 방문 ↗</a></p>
         <div className="flex flex-wrap gap-x-6"><a className="debut-link" href="/reviews">학부모 후기 더 보기 →</a><a className="debut-link" href="/debutian">학생 성장 이야기 →</a></div>
         <PressLink />
       </section>
