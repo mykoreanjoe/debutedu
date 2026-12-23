@@ -1,3 +1,4 @@
+import { unstable_cache } from 'next/cache';
 import Image from 'next/image';
 import { booking } from './brand';
 import { courseColors } from './brand';
@@ -69,6 +70,7 @@ export default function HomeGuide() {
           ))}
         </div>
       </section>
+      <Champions />
       <section id="reading" aria-labelledby="course-title" className="scroll-mt-16 border-t border-slate-100 bg-slate-50">
         <div className="mx-auto max-w-5xl px-5 py-10 md:py-14">
           <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
@@ -128,4 +130,69 @@ export default function HomeGuide() {
       </section>
     </div>
   );
+}
+
+const archive = 'https://blog.naver.com/PostList.naver?blogId=ourdebut&categoryNo=25&parentCategoryNo=25&from=menu';
+const topics = [
+  ['스공셀테', '답을 가리고 혼자서도 설명할 수 있나요?'],
+  ['스터디북', '헷갈리는 개념과 예외를 어떻게 정리했을까요?'],
+  ['스피킹', '배운 표현을 한 문장으로 말해 볼까요?'],
+  ['하브루타', '친구의 질문에 어떤 근거를 들어 답할까요?'],
+  ['글잼', '내 생각을 뒷받침할 예시를 어떻게 골랐을까요?'],
+  ['라이팅', '첫 문장부터 결론까지 주장이 이어지나요?'],
+  ['데뷰', '이번 달에는 어떤 노력이 빛났을까요?'],
+];
+type Story = { id: string; topic: number; date: string };
+const examples: Story[] = [
+  { id:'224498615261', topic:6, date:'2026.11.30' },
+  { id:'224494869624', topic:0, date:'2026.11.27' },
+  { id:'224494863092', topic:1, date:'2026.11.27' },
+  { id:'224494857980', topic:2, date:'2026.11.27' },
+];
+
+function parseChampions(xml:string) {
+  const stories: Story[] = [];
+  for (const item of xml.split(/<item\b[^>]*>/i).slice(1)) {
+    const field = (key:string) => (item.match(new RegExp('<'+key+'[^>]*>([\\s\\S]*?)</'+key+'>','i'))?.[1] || '').replace(/<!\[CDATA\[|\]\]>/g,'').trim();
+    const id = field('link').match(/^https?:\/\/(?:m\.)?blog\.naver\.com\/ourdebut\/(\d+)(?:[?#]|$)/i)?.[1];
+    const title = (field('title') + field('category')).replace(/\s|&nbsp;/g,'').replace(/카드셀테|셀프테스트/gi,'스공셀테').replace(/writing|에세이/gi,'라이팅');
+    if (!id || !/챔피언|챔피온|champion/i.test(title)) continue;
+    const time = Date.parse(field('pubDate'));
+    const date = Number.isFinite(time) ? new Date(time+32400000).toISOString().slice(0,10).replace(/-/g,'.') : '';
+    const topic = topics.findIndex(([name]) => title.includes(name));
+    stories.push({id,topic:topic<0?6:topic,date});
+  }
+  return stories;
+}
+
+const latestChampions = unstable_cache(async () => {
+  const res = await fetch('https://rss.blog.naver.com/ourdebut.xml', {cache:'no-store',signal:AbortSignal.timeout(4000)});
+  const xml = await res.text();
+  if (!res.ok || !/<item\b/i.test(xml)) throw new Error('Champion feed unavailable');
+  return parseChampions(xml);
+}, ['ourdebut-champions-v1'], {revalidate:1800});
+
+async function Champions() {
+  const live = await latestChampions().catch(()=>null);
+  const all = [...(live || []), ...examples].filter((s,i,a)=>a.findIndex(x=>x.id===s.id)===i);
+  const card = ({id,topic,date}:Story) => (
+    <a key={id} href={'https://blog.naver.com/ourdebut/'+id} target="_blank" rel="noopener noreferrer"
+      className="group flex flex-col rounded-2xl border border-blue-100 bg-white p-5 transition hover:border-blue-500 focus-visible:outline-blue-600">
+      <span className="flex items-center justify-between text-xs font-semibold text-slate-500">{date || 'DEBUT'}<ArrowUpRight size={17} aria-hidden /></span>
+      <strong className="mt-4 text-lg text-blue-800">{topics[topic][0]} 챔피언</strong>
+      <span className="mt-2 grow break-keep text-sm leading-6 text-slate-700">{topics[topic][1]}</span>
+      <span className="mt-5 text-sm font-bold text-blue-700 group-hover:underline">블로그 원문 보기</span>
+    </a>
+  );
+  return <section id="champions" data-feed={live?'naver':'examples'} aria-labelledby="champions-title" className="scroll-mt-20 bg-blue-50 py-12">
+    <div className="debut-wrap">
+      <p className="debut-label">DEBUT CHAMPIONS</p>
+      <h2 id="champions-title" className="mt-3 break-keep text-2xl font-extrabold tracking-tight sm:text-3xl">과정이 실력이 되는 순간</h2>
+      <p className="mt-3 break-keep text-slate-600">데뷰 챔피언들이 직접 정리하고 말하고 복습한 기록을 만나 보세요.</p>
+      <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{all.slice(0,4).map(card)}</div>
+      {all.length>4 && <details className="mt-5"><summary className="cursor-pointer font-bold">이전 기록 더 보기 ({all.length-4})</summary>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{all.slice(4).map(card)}</div></details>}
+      <a className="mt-6 inline-flex items-center gap-2 font-bold text-blue-800" href={archive} target="_blank" rel="noopener noreferrer">데뷰 챔피언 전체 보기 <ArrowUpRight size={16}/></a>
+    </div>
+  </section>;
 }
