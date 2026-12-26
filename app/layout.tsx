@@ -5,6 +5,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import PageTransitionWrapper from '@/components/PageTransitionWrapper';
 import FloatingInquiryButton from "@/components/FloatingInquiryButton";
+import VisitorAnalytics from "@/components/VisitorAnalytics";
 
 import { origin, brand } from './siteInfo';
 
@@ -38,6 +39,7 @@ export default function RootLayout({
             {children}
           </PageTransitionWrapper>
           <Footer />
+          <VisitorAnalytics />
           <FloatingInquiryButton />
         </div>
       </body>
