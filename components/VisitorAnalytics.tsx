@@ -32,7 +32,14 @@ function productionHost() {
 
 // Never send query strings or student/member page paths to the analytics tags.
 function permittedPath() {
-  return publicPaths.includes(window.location.pathname) && !window.location.search;
+  if (!publicPaths.includes(window.location.pathname) || window.location.search) return false;
+  if (!document.referrer) return true;
+  try {
+    const ref = new URL(document.referrer);
+    // Do not attribute a return from a student page, or a URL containing arbitrary parameters.
+    return !ref.search && !ref.hash &&
+      (ref.origin !== window.location.origin || publicPaths.includes(ref.pathname));
+  } catch { return false; }
 }
 
 function appendScript(id: string, src: string, onLoad?: () => void) {
@@ -89,6 +96,7 @@ export default function VisitorAnalytics() {
     w.gtag('js', new Date());
     w.gtag('config', GA, {
       page_location: window.location.origin + window.location.pathname,
+      page_referrer: document.referrer || '',
       allow_google_signals: false,
       allow_ad_personalization_signals: false,
       cookie_domain: window.location.hostname,
