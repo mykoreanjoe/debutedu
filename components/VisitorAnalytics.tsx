@@ -56,7 +56,6 @@ export default function VisitorAnalytics() {
   const pathname = usePathname();
   const [choice, setChoice] = useState<Choice>('unset');
   const [ready, setReady] = useState(false);
-  const [settings, setSettings] = useState(false);
   const isPublic = publicPaths.includes(pathname || '');
 
   useEffect(() => {
@@ -137,29 +136,20 @@ export default function VisitorAnalytics() {
       w.gtag?.('consent', 'update', denied);
     }
     try { localStorage.setItem(KEY, value); } catch { /* Session choice still applies. */ }
-    setSettings(false);
+
     setChoice(value);
   }
 
   if (!ready || !isPublic) return null;
-  const open = choice === 'unset' || settings;
-
   return (
-    <>
-      <div className="bg-[#102A43] px-4 pb-4 text-center text-xs text-slate-300">
-        <button type="button" className="underline underline-offset-2 hover:text-white" onClick={() => setSettings(v => !v)}>
-          방문 통계 및 쿠키 설정
-        </button>
-      </div>
-      {open && <aside aria-label="선택적 방문 통계 안내" className="fixed bottom-3 left-3 z-30 max-w-[calc(100vw-5rem)] rounded-xl border border-slate-200 bg-white p-3 text-xs text-slate-700 shadow-lg sm:max-w-sm">
-        <p className="font-bold text-sm text-[#102A43]">선택적 방문 통계</p>
-        <p className="mt-1 leading-relaxed">공식 홈페이지 개선을 위해 Google Analytics와 네이버 애널리틱스에 방문 페이지·유입 경로·기기/브라우저 정보 및 쿠키 식별자를 전송할 수 있어요. 광고 목적이나 학습·회원 페이지에는 사용하지 않습니다. 만 14세 미만은 보호자와 함께 선택해 주세요.</p>
-        <p className="mt-1"><a className="underline" href="https://policies.google.com/privacy?hl=ko" target="_blank" rel="noopener noreferrer">Google 개인정보 안내</a> · <a className="underline" href="https://policy.naver.com/policy/privacy.html" target="_blank" rel="noopener noreferrer">네이버 개인정보 안내</a></p>
-        <div className="mt-2 flex flex-wrap gap-2">
-          <button type="button" className="min-h-10 rounded-md bg-[#102A43] px-3 font-bold text-white" onClick={() => choose('allow')}>통계 허용</button>
-          <button type="button" className="min-h-10 rounded-md border border-slate-300 px-3 font-semibold" onClick={() => choose('deny')}>허용하지 않음</button>
-        </div>
-      </aside>}
-    </>
+    <details style={{textAlign:'center',fontSize:13,lineHeight:1.7,padding:'10px 14px',background:'#102A43',color:'#fff'}}>
+      <summary style={{cursor:'pointer'}}>방문 통계 및 쿠키 설정</summary>
+      <p style={{maxWidth:560,margin:'10px auto'}}>선택 시 Google Analytics와 네이버 애널리틱스에 공개 페이지 방문 정보, 유입 경로, 기기 정보 및 쿠키 식별자를 전송합니다. 광고 목적으로 사용하지 않습니다. 만 14세 미만은 보호자와 함께 선택해 주세요.</p>
+      <label style={{cursor:'pointer',display:'inline-flex',alignItems:'center',gap:8,minHeight:44}}>
+        <input type="checkbox" checked={choice === 'allow'} onChange={e=>choose(e.currentTarget.checked?'allow':'deny')} />
+        방문 통계 참여 (선택)
+      </label>
+      <p><a href="https://policies.google.com/privacy?hl=ko" target="_blank" rel="noopener noreferrer">Google 개인정보 안내</a> · <a href="https://policy.naver.com/policy/privacy.html" target="_blank" rel="noopener noreferrer">네이버 개인정보 안내</a></p>
+    </details>
   );
 }
