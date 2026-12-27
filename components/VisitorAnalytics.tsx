@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 import { publicPaths } from '@/app/siteInfo';
 
@@ -57,6 +57,29 @@ export default function VisitorAnalytics() {
   const [choice, setChoice] = useState<Choice>('unset');
   const [ready, setReady] = useState(false);
   const isPublic = publicPaths.includes(pathname || '');
+
+  const counted = useRef('');
+  useEffect(() => {
+    if (!productionHost() || !isPublic || !pathname || pathname !== location.pathname) {
+      counted.current = '';
+      return;
+    }
+    if (counted.current === pathname || navigator.webdriver) return;
+    counted.current = pathname;
+    try { if (localStorage.getItem(KEY) === 'deny') return; } catch { return; }
+    let source = 'direct';
+    if (document.referrer) {
+      try {
+        const host = new URL(document.referrer).hostname;
+        source = ['naver.com','google.com','google.co.kr','debutedu.com','kakao.com','daum.net']
+          .find(d => host === d || host.endsWith('.' + d)) || 'other';
+      } catch { source = 'other'; }
+    }
+    void fetch('https://learn.debutedu.com/api/views', {
+      method:'POST', credentials:'omit', referrerPolicy:'origin', keepalive:true,
+      body: pathname + '|' + source
+    }).catch(() => {});
+  }, [pathname, isPublic]);
 
   useEffect(() => {
     try {
@@ -144,7 +167,7 @@ export default function VisitorAnalytics() {
   return (
     <details style={{textAlign:'center',fontSize:13,lineHeight:1.7,padding:'10px 14px',background:'#102A43',color:'#fff'}}>
       <summary style={{cursor:'pointer'}}>방문 통계 및 쿠키 설정</summary>
-      <p style={{maxWidth:560,margin:'10px auto'}}>선택 시 Google Analytics와 네이버 애널리틱스에 공개 페이지 방문 정보, 유입 경로, 기기 정보 및 쿠키 식별자를 전송합니다. 광고 목적으로 사용하지 않습니다. 만 14세 미만은 보호자와 함께 선택해 주세요.</p>
+      <p style={{maxWidth:560,margin:'10px auto'}}>공개 페이지 조회수와 유입처 분류는 개인 식별자 없이 자체 집계합니다. 아래 항목을 선택하면 Google Analytics와 네이버 애널리틱스에 공개 페이지 방문 정보, 유입 경로, 기기 정보 및 쿠키 식별자를 전송합니다. 광고 목적으로 사용하지 않습니다. 만 14세 미만은 보호자와 함께 선택해 주세요.</p>
       <label style={{cursor:'pointer',display:'inline-flex',alignItems:'center',gap:8,minHeight:44}}>
         <input type="checkbox" checked={choice === 'allow'} onChange={e=>choose(e.currentTarget.checked?'allow':'deny')} />
         방문 통계 참여 (선택)
