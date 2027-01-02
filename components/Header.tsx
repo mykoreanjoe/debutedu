@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
+import { AccountLink } from './AcademyAuth';
 import Image from 'next/image';
 import { booking } from './brand';
 import Link from 'next/link';
@@ -52,7 +53,7 @@ export default function Header() {
             onClick={()=>setOpen(v=>!v)} className="flex min-h-11 min-w-11 items-center justify-center text-slate-700 lg:hidden">
             {open?<X size={22}/>:<Menu size={22}/>}
           </button>
-          <div id="all-menu" className={(open?'block':'hidden')+' absolute right-0 top-full max-h-[calc(100dvh-4rem)] w-full overflow-y-auto rounded-b-2xl border-t border-slate-100 bg-white p-3 text-slate-800 shadow-lg sm:w-80 lg:static lg:flex lg:w-auto lg:items-center lg:gap-2 lg:overflow-visible lg:border-0 lg:p-0 lg:shadow-none'}>
+          <div id="all-menu" className={(open?'block':'hidden')+' absolute right-0 top-full max-h-[calc(100dvh-4rem)] w-full overflow-y-auto rounded-b-2xl border-t border-slate-100 bg-white p-3 text-slate-800 shadow-lg sm:w-80 lg:static lg:flex lg:w-auto lg:items-center lg:gap-0 xl:gap-2 lg:overflow-visible lg:border-0 lg:p-0 lg:shadow-none'}>
             {courses.map(([name,href])=>(
               <Link key={href} href={href} onClick={close} className={row+(href==='/timetable'?' hidden! lg:flex!':'')}>
                 {name}<ChevronRight size={17} className="text-slate-400 lg:hidden" aria-hidden="true"/>
@@ -62,6 +63,7 @@ export default function Header() {
               데뷰북스<ChevronRight size={17} className="text-slate-400 lg:hidden" aria-hidden="true"/>
             </a>
             <Link href="/study-room" onClick={close} className={row}>온라인 학습관<ChevronRight size={15} className="lg:hidden" aria-hidden="true"/></Link>
+            <AccountLink close={close} className={row}/>
             <a href={booking} target="_blank" rel="noopener noreferrer" onClick={close} className={row+' bg-[#102A43] text-white hover:bg-blue-800! focus-visible:bg-blue-800!'}>
               레벨테스트 예약 <ArrowUpRight size={16} aria-hidden="true"/>
             </a>
